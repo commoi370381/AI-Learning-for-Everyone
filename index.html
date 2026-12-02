@@ -1,0 +1,4474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning for Everyone — Learn Smarter with Free AI Tools</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — Clean White & Soft-Blue Academic Theme
+       ========================================================= */
+    :root {
+      --bg-page: #f4f8fd;
+      --bg-surface: #ffffff;
+      --bg-soft-blue: #ebf3fe;
+      --bg-soft-blue-hover: #dbeafe;
+      --navy-900: #0f2544;
+      --navy-800: #1b365d;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-500: #3b82f6;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #dce7f5;
+      --border-subtle: #e8eff8;
+
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #065f46;
+
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --rose-text: #9f1239;
+
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 1px 3px rgba(15, 37, 68, 0.06), 0 1px 2px rgba(15, 37, 68, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 37, 68, 0.07), 0 2px 6px rgba(15, 37, 68, 0.04);
+      --shadow-lg: 0 14px 32px rgba(15, 37, 68, 0.09);
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      --transition: 0.2s ease;
+      --header-bg: rgba(255, 255, 255, 0.96);
+      --hero-bg: linear-gradient(135deg, #ffffff 0%, #eff6ff 65%, #e3effe 100%);
+      --ethics-bg: #f8fbff;
+      --quote-bg: rgba(255, 255, 255, 0.85);
+      --quote-border: rgba(15, 37, 68, 0.08);
+      --footer-bg: #0f2544;
+      --footer-text: #cbd5e1;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1220;
+      --bg-surface: #131d31;
+      --bg-soft-blue: #1a2942;
+      --bg-soft-blue-hover: #223656;
+      --navy-900: #f1f5f9;
+      --navy-800: #dbeafe;
+      --blue-600: #3b82f6;
+      --blue-700: #60a5fa;
+      --blue-500: #60a5fa;
+      --blue-200: #294168;
+      --blue-100: #1e3252;
+      --text-primary: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-light: #243550;
+      --border-subtle: #1d2b44;
+
+      --emerald-bg: #0c2c24;
+      --emerald-border: #175c4a;
+      --emerald-text: #6ee7b7;
+
+      --rose-bg: #32131d;
+      --rose-border: #6b2138;
+      --rose-text: #fda4af;
+
+      --amber-bg: #2f230e;
+      --amber-border: #664916;
+      --amber-text: #fcd34d;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
+
+      --header-bg: rgba(19, 29, 49, 0.96);
+      --hero-bg: linear-gradient(135deg, #131d31 0%, #172744 65%, #1c3257 100%);
+      --ethics-bg: #16233a;
+      --quote-bg: rgba(11, 18, 32, 0.72);
+      --quote-border: rgba(148, 163, 184, 0.22);
+      --footer-bg: #070d18;
+      --footer-text: #cbd5e1;
+    }
+
+    [data-theme="dark"] .module-tab.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .module-tab.active .tab-letter {
+      background: #ffffff;
+      color: #1d4ed8;
+    }
+
+    [data-theme="dark"] .module-tab:hover:not(.active) {
+      background: #1a2942;
+    }
+
+    [data-theme="dark"] .code-chip {
+      background: #070d18;
+      color: #93c5fd;
+      border: 1px solid #243550;
+    }
+
+    [data-theme="dark"] .back-to-top {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #f1f5f9;
+      color: #0b1220;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--navy-900);
+      margin-top: 0;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    a {
+      color: var(--blue-600);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue-500);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================================
+       HEADER & RESPONSIVE NAVIGATION
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 1px 4px rgba(15, 37, 68, 0.04);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 6px 4px;
+      text-align: left;
+      color: var(--navy-900);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-600), var(--navy-800));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--navy-900);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-soft-blue);
+      border-color: var(--blue-500);
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-soft-blue);
+      color: var(--navy-900);
+    }
+
+    .nav-btn.active {
+      background: var(--bg-soft-blue);
+      color: var(--blue-700);
+      border-color: var(--blue-200);
+    }
+
+
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--navy-900);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .nav-mobile {
+      display: none;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 12px 20px 16px;
+    }
+
+    .nav-mobile.open {
+      display: block;
+    }
+
+    .nav-mobile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-mobile .nav-btn {
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+    }
+
+    /* =========================================================
+       JOURNEY PROGRESS BAR
+       ========================================================= */
+    .journey-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 0;
+    }
+
+    .journey-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .journey-steps {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .journey-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .journey-pill:hover {
+      border-color: var(--blue-500);
+      color: var(--navy-900);
+      background: var(--bg-soft-blue);
+    }
+
+    .journey-pill .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--border-light);
+      color: var(--navy-900);
+      font-size: 0.72rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .journey-pill.visited {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .journey-pill.visited .step-num {
+      background: var(--emerald-text);
+      color: #ffffff;
+    }
+
+    .journey-pill.current {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #ffffff;
+    }
+
+    .journey-pill.current .step-num {
+      background: #ffffff;
+      color: var(--blue-700);
+    }
+
+    .journey-arrow {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      user-select: none;
+    }
+
+    .journey-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* =========================================================
+       MAIN SECTIONS & TRANSITIONS
+       ========================================================= */
+    main {
+      padding: 32px 0 64px;
+      min-height: 70vh;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================
+       BUTTONS & BADGES
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      padding: 11px 20px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background var(--transition), border-color var(--transition), transform 0.15s ease, box-shadow var(--transition);
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--blue-600);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--navy-900);
+      border-color: var(--border-light);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-soft-blue);
+      border-color: var(--blue-200);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.83rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-blue {
+      background: var(--bg-soft-blue);
+      color: var(--blue-700);
+      border: 1px solid var(--blue-200);
+    }
+
+    .badge-teal {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .badge-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-rose {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border: 1px solid var(--rose-border);
+    }
+
+    /* =========================================================
+       CARDS & SECTION HEADERS
+       ========================================================= */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-600);
+      margin-bottom: 8px;
+    }
+
+    .section-header h1,
+    .section-header h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 760px;
+      margin-bottom: 0;
+    }
+
+    /* =========================================================
+       SECTION 1: HOME
+       ========================================================= */
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1px solid var(--blue-200);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+      margin-bottom: 8px;
+      color: var(--navy-900);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      color: var(--blue-700);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .purpose-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .purpose-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-soft-blue);
+      color: var(--blue-600);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .purpose-card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 0;
+    }
+
+    .purpose-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .journey-card {
+      text-align: left;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    .journey-card:hover {
+      border-color: var(--blue-500);
+      background: var(--bg-soft-blue);
+      transform: translateY(-2px);
+    }
+
+    .journey-card-step {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--blue-600);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .journey-card h3 {
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .journey-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    .ethics-banner {
+      background: var(--ethics-bg);
+      border: 1px solid var(--blue-200);
+      border-left: 4px solid var(--blue-600);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-top: 24px;
+    }
+
+    .ethics-banner h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ethics-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .ethics-list li {
+      margin-bottom: 4px;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .project-meta strong {
+      color: var(--navy-900);
+    }
+
+    /* =========================================================
+       GOOGLE FORMS EMBED CONTAINER (PRE-TEST, POST-TEST, FEEDBACK)
+       ========================================================= */
+    .form-card {
+      padding: 24px;
+    }
+
+    .form-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .form-status-note {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-frame-wrap {
+      width: 100%;
+      min-height: 560px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      overflow: hidden;
+    }
+
+    .form-frame-wrap iframe {
+      width: 100%;
+      height: 680px;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+
+    .form-placeholder-box {
+      padding: 40px 24px;
+      text-align: center;
+      max-width: 600px;
+      margin: 24px auto;
+    }
+
+    .form-placeholder-box h3 {
+      font-size: 1.15rem;
+      margin: 14px 0 8px;
+    }
+
+    .form-placeholder-box p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .code-chip {
+      display: inline-block;
+      background: var(--navy-900);
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    .info-callout {
+      background: var(--bg-soft-blue);
+      border: 1px solid var(--blue-200);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--navy-800);
+      margin-top: 16px;
+    }
+
+    /* =========================================================
+       SECTION 3: LEARNING MODULES
+       ========================================================= */
+    .module-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .module-tab {
+      flex: 1 1 220px;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .module-tab:hover {
+      border-color: var(--blue-500);
+      background: #fafcff;
+    }
+
+    .module-tab.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .module-tab .tab-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-soft-blue);
+      color: var(--blue-700);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+    }
+
+    .module-tab.active .tab-letter {
+      background: var(--blue-500);
+      color: #ffffff;
+    }
+
+    .module-tab-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .module-tab-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .module-tab.active .module-tab-sub {
+      color: #cbd5e1;
+    }
+
+    .module-panel {
+      display: none;
+    }
+
+    .module-panel.active {
+      display: block;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    /* Module A: Free AI Tools */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--blue-500);
+      color: var(--navy-900);
+    }
+
+    .filter-pill.active {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #ffffff;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      min-width: 220px;
+      flex: 0 1 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue-500);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tool-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tool-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 3px;
+    }
+
+    .tool-purpose {
+      font-size: 0.86rem;
+      color: var(--blue-700);
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    .tool-details {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .tool-detail-row strong {
+      color: var(--navy-900);
+    }
+
+    .tool-limit-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .tool-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    /* Module B: Effective Prompting */
+    .prompt-scenarios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .scenario-btn {
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .scenario-btn:hover {
+      border-color: var(--blue-500);
+      color: var(--navy-900);
+    }
+
+    .scenario-btn.active {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #ffffff;
+    }
+
+    .compare-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .view-toggle button.active {
+      background: var(--bg-surface);
+      color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .compare-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prompt-box {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prompt-box.weak {
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+    }
+
+    .prompt-box.improved {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .prompt-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .prompt-quote {
+      background: var(--quote-bg);
+      border: 1px solid var(--quote-border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 0.92rem;
+      color: var(--navy-900);
+      white-space: pre-wrap;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .prompt-why {
+      background: var(--bg-soft-blue);
+      border: 1px solid var(--blue-200);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.89rem;
+      color: var(--navy-800);
+    }
+
+    .prompt-why strong {
+      color: var(--navy-900);
+    }
+
+    .templates-section {
+      margin-top: 28px;
+    }
+
+    .template-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .template-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .template-header h4 {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    .template-code {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.87rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+      margin: 0;
+      flex: 1;
+    }
+
+    /* Module C: Critical & Responsible AI Use */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .principle-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .principle-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    .practice-card {
+      border: 1px solid var(--blue-200);
+      background: var(--bg-surface);
+    }
+
+    .practice-notice {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: 0.86rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .practice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      background: var(--bg-page);
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.89rem;
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--blue-500);
+      background: var(--bg-soft-blue);
+    }
+
+    .quiz-opt.selected-correct {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-text);
+      color: var(--emerald-text);
+      font-weight: 600;
+    }
+
+    .quiz-opt.selected-wrong {
+      background: var(--rose-bg);
+      border-color: var(--rose-text);
+      color: var(--rose-text);
+      font-weight: 600;
+    }
+
+    .quiz-opt.reveal-correct {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .quiz-feedback {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .quiz-feedback.no {
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      color: var(--rose-text);
+    }
+
+    /* =========================================================
+       SECTION 5: FEEDBACK QUESTIONS PREVIEW
+       ========================================================= */
+    .feedback-questions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .fq-item {
+      background: var(--bg-soft-blue);
+      border: 1px solid var(--blue-200);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 0.87rem;
+      color: var(--navy-900);
+      font-weight: 500;
+    }
+
+    .fq-num {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue-600);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================
+       SECTION FOOTER NAVIGATION, SITE FOOTER, BACK-TO-TOP, TOAST
+       ========================================================= */
+    .section-footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .site-footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 36px 0;
+      font-size: 0.87rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .site-footer h3 {
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .site-footer p {
+      margin-bottom: 8px;
+      color: #cbd5e1;
+    }
+
+    .footer-ethics {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--blue-200);
+      background: var(--navy-900);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all var(--transition);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--blue-600);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================
+       NATIVE SURVEYS & FIREBASE STATUS BANNERS
+       ========================================================= */
+    .session-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft-blue);
+      border: 1px solid var(--blue-200);
+      font-size: 0.86rem;
+      color: var(--navy-800);
+      margin-bottom: 18px;
+    }
+
+    .session-banner.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .survey-block {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 20px;
+      margin-top: 20px;
+    }
+
+    .survey-block:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .survey-block h3 {
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+    }
+
+    .survey-block-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .req-star {
+      color: var(--rose-text);
+      margin-left: 3px;
+    }
+
+    .field-select,
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field-textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .field-select:focus,
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: var(--blue-500);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 8px;
+    }
+
+    .choice-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .choice-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.89rem;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .choice-label:hover {
+      border-color: var(--blue-500);
+      background: var(--bg-soft-blue);
+    }
+
+    .choice-label input {
+      margin-top: 3px;
+      accent-color: var(--blue-600);
+      flex-shrink: 0;
+    }
+
+    .scale-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .scale-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      cursor: pointer;
+      text-align: center;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .scale-option:hover {
+      border-color: var(--blue-500);
+      background: var(--bg-soft-blue);
+    }
+
+    .scale-option input {
+      accent-color: var(--blue-600);
+    }
+
+    .scale-anchors {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .mcq-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .mcq-card .field-label {
+      margin-bottom: 10px;
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .status-box {
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-top: 16px;
+      font-size: 0.92rem;
+    }
+
+    .status-box.success {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .status-box.error {
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      color: var(--rose-text);
+    }
+
+    .status-box h4 {
+      color: inherit;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .status-box p {
+      margin-bottom: 8px;
+    }
+
+    .status-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =========================================================
+       GROUP 4 PRIVATE ADMIN DASHBOARD
+       ========================================================= */
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      text-align: left;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    .admin-table th {
+      background: var(--bg-soft-blue);
+      color: var(--navy-900);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .delta-pos {
+      color: var(--emerald-text);
+      font-weight: 700;
+    }
+
+    .delta-neg {
+      color: var(--rose-text);
+      font-weight: 700;
+    }
+
+    .grading-drawer {
+      margin-top: 20px;
+      background: var(--bg-page);
+      border: 2px solid var(--blue-500);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .prompt-response-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .footer-admin-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+
+    .footer-admin-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 960px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 28px 24px;
+      }
+      .hero-visual {
+        order: -1;
+      }
+      .hero-visual svg {
+        max-width: 240px;
+      }
+      .grid-3,
+      .principles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .journey-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-desktop {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .tools-grid,
+      .compare-grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .grid-3,
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+      .journey-arrow {
+        display: none;
+      }
+      .form-frame-wrap iframe {
+        height: 580px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .journey-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 18px;
+      }
+      .hero-card {
+        padding: 22px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER & NAVIGATION
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" data-nav="home" aria-label="AI Learning for Everyone Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">AI Learning for Everyone</span>
+          <span class="brand-sub">Group 4 Social Action Project</span>
+        </span>
+      </button>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-nav="home">Home</button>
+        <button type="button" class="nav-btn" data-nav="pretest">Pre-test</button>
+        <button type="button" class="nav-btn" data-nav="learn">Learn</button>
+        <button type="button" class="nav-btn" data-nav="posttest">Post-test</button>
+        <button type="button" class="nav-btn" data-nav="feedback">Feedback</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode">
+          <span id="themeToggleIcon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span id="themeToggleLabel">Dark Mode</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="mobileNav" aria-label="Mobile Navigation">
+      <div class="nav-mobile-list">
+        <button type="button" class="nav-btn active" data-nav="home">Home</button>
+        <button type="button" class="nav-btn" data-nav="pretest">Pre-test</button>
+        <button type="button" class="nav-btn" data-nav="learn">Learn</button>
+        <button type="button" class="nav-btn" data-nav="posttest">Post-test</button>
+        <button type="button" class="nav-btn" data-nav="feedback">Feedback</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       JOURNEY NAVIGATION PROGRESS BAR
+       ========================================================= -->
+  <div class="journey-bar" role="region" aria-label="Learning Journey Navigation">
+    <div class="container journey-bar-inner">
+      <div class="journey-steps" id="journeyStepper">
+        <button type="button" class="journey-pill" data-nav="pretest" data-step="pretest">
+          <span class="step-num">1</span><span>Pre-test</span>
+        </button>
+        <span class="journey-arrow" aria-hidden="true">→</span>
+        <button type="button" class="journey-pill" data-nav="learn" data-step="learn">
+          <span class="step-num">2</span><span>Learn</span>
+        </button>
+        <span class="journey-arrow" aria-hidden="true">→</span>
+        <button type="button" class="journey-pill" data-nav="posttest" data-step="posttest">
+          <span class="step-num">3</span><span>Post-test</span>
+        </button>
+        <span class="journey-arrow" aria-hidden="true">→</span>
+        <button type="button" class="journey-pill" data-nav="feedback" data-step="feedback">
+          <span class="step-num">4</span><span>Feedback</span>
+        </button>
+      </div>
+      <div class="journey-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span id="journeyStatusNote">Green checks update only after Firebase confirms your submission.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT (FIVE NAVIGABLE SECTIONS)
+       ========================================================= -->
+  <main class="container">
+
+    <!-- SECTION 1: HOME -->
+    <section id="section-home" class="page-section active" aria-labelledby="home-heading">
+      <div class="hero-card">
+        <div>
+          <span class="badge badge-blue" style="margin-bottom: 14px;">University Social Action Project • Taiwan</span>
+          <h1 id="home-heading" class="hero-title">AI Learning for Everyone</h1>
+          <p class="hero-subtitle">Learn Smarter with Free AI Tools</p>
+          <p class="hero-desc">
+            Designed for university students across all majors and experience levels, this learning hub introduces reliable free AI tools, practical prompting strategies, and responsible study habits so paid subscriptions are not required to learn effectively.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-nav="learn">
+              <span>Start Learning</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="btn btn-secondary" data-nav="pretest">
+              Take Pre-test First
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="20" width="324" height="240" rx="22" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+            <rect x="40" y="44" width="150" height="16" rx="8" fill="#DBEAFE"/>
+            <rect x="40" y="72" width="110" height="10" rx="5" fill="#E2E8F0"/>
+            <rect x="40" y="92" width="132" height="10" rx="5" fill="#E2E8F0"/>
+            <rect x="40" y="122" width="128" height="104" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+            <circle cx="72" cy="154" r="16" fill="#2563EB"/>
+            <path d="M66 154l4 4 8-8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="98" y="145" width="54" height="8" rx="4" fill="#1E3A8A"/>
+            <rect x="98" y="160" width="42" height="7" rx="3.5" fill="#93C5FD"/>
+            <rect x="56" y="186" width="96" height="8" rx="4" fill="#BFDBFE"/>
+            <rect x="56" y="202" width="76" height="8" rx="4" fill="#DBEAFE"/>
+            <rect x="186" y="44" width="134" height="86" rx="14" fill="#0F2544"/>
+            <circle cx="212" cy="74" r="12" fill="#3B82F6"/>
+            <rect x="234" y="66" width="68" height="8" rx="4" fill="#FFFFFF"/>
+            <rect x="234" y="81" width="50" height="7" rx="3.5" fill="#93C5FD"/>
+            <rect x="202" y="102" width="100" height="10" rx="5" fill="#1E3A8A"/>
+            <rect x="186" y="144" width="134" height="82" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+            <rect x="202" y="162" width="84" height="9" rx="4.5" fill="#065F46"/>
+            <rect x="202" y="180" width="102" height="8" rx="4" fill="#6EE7B7"/>
+            <rect x="202" y="196" width="74" height="8" rx="4" fill="#A7F3D0"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card purpose-card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <h3>Support Without Expensive Subscriptions</h3>
+          <p>AI can support students who cannot afford expensive tutoring or paid subscriptions by offering study explanations, paper discovery, and brainstorming help at zero cost.</p>
+        </article>
+
+        <article class="card purpose-card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <h3>Skill Matters as Much as Access</h3>
+          <p>Knowing how to use AI effectively—asking clear questions, comparing tools, and checking sources—is just as important as having access to the technology itself.</p>
+        </article>
+
+        <article class="card purpose-card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+          <h3>Practical Skills, Zero Paid Barriers</h3>
+          <p>Our website helps students build practical, critical AI learning skills without requiring paid plans, narrowing the opportunity gap between free and paid AI users.</p>
+        </article>
+      </div>
+
+      <div class="card">
+        <span class="section-eyebrow">Participant Journey</span>
+        <h2 style="margin-bottom: 6px;">Four Simple Steps to Participate</h2>
+        <p style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 0;">
+          Follow the steps in order so our team can understand how free AI resources help university students learn.
+        </p>
+
+        <div class="journey-grid">
+          <button type="button" class="journey-card" data-nav="pretest">
+            <span class="journey-card-step">Step 1</span>
+            <h3>Pre-test</h3>
+            <p>Share your current AI knowledge, study habits, and confidence before exploring.</p>
+          </button>
+          <button type="button" class="journey-card" data-nav="learn">
+            <span class="journey-card-step">Step 2</span>
+            <h3>Learn</h3>
+            <p>Explore free AI tools, interactive prompt comparisons, and responsible AI practice.</p>
+          </button>
+          <button type="button" class="journey-card" data-nav="posttest">
+            <span class="journey-card-step">Step 3</span>
+            <h3>Post-test</h3>
+            <p>Complete a short follow-up survey to reflect on what you learned.</p>
+          </button>
+          <button type="button" class="journey-card" data-nav="feedback">
+            <span class="journey-card-step">Step 4</span>
+            <h3>Feedback</h3>
+            <p>Tell us what worked well and suggest additional free resources anonymously.</p>
+          </button>
+        </div>
+
+        <div class="ethics-banner" role="note" aria-label="Privacy and Research Ethics Notice">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Participation, Privacy &amp; Research Ethics
+          </h3>
+          <ul class="ethics-list">
+            <li>Participation is completely <strong>voluntary</strong>, and you may stop at any time. We do <strong>not</strong> collect names, student IDs, or email addresses.</li>
+            <li>Your browser automatically receives an anonymous Firebase user ID so your Pre-test and Post-test can be paired without manual codes. Responses are stored securely in Cloud Firestore for Group 4's class project and analyzed in aggregate.</li>
+            <li><strong>Limitation of anonymous browser IDs:</strong> Clearing browser data, switching devices/browsers, or using incognito/private mode creates a new anonymous ID. Please use the <strong>same browser on the same device</strong> for both Pre-test and Post-test. Duplicate prevention applies to the same anonymous account and cannot block separate browsers or devices.</li>
+            <li>Please do not enter personal identifying information or confidential AI conversations in open-ended responses.</li>
+          </ul>
+        </div>
+
+        <div class="project-meta">
+          <div><strong>Project:</strong> Integrated Collaborative Writing Project — Group 4</div>
+          <div><strong>Grand Topic:</strong> AI in Education: Equal Opportunity or New Inequality?</div>
+          <div><strong>Team Members:</strong> Chen, Timmy, and Sarah</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PRE-TEST -->
+    <section id="section-pretest" class="page-section" aria-labelledby="pretest-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Step 1 of 4</span>
+        <h2 id="pretest-heading">Pre-test: Baseline AI Knowledge &amp; Habits</h2>
+        <p class="section-lead">
+          Before exploring the learning modules, please complete this short pre-test (about 3–5 minutes). Your answers are paired automatically with your post-test using an anonymous browser ID—no account, name, student ID, or email required.
+        </p>
+      </div>
+
+      <div class="card form-card">
+        <div class="session-banner" id="pretestSessionBanner">
+          <span><strong>Anonymous Session:</strong> Initializing secure connection...</span>
+        </div>
+
+        <div id="pretestSubmittedView" style="display:none;"></div>
+
+        <form id="pretestForm" novalidate>
+          <div class="survey-block">
+            <h3>Part 1: Background &amp; Current AI Habits</h3>
+            <p class="survey-block-sub">Used only to understand the range of students participating in aggregate.</p>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label" for="preMajor">Academic Background <span class="req-star">*</span></label>
+                <select id="preMajor" name="academicField" class="field-select" required>
+                  <option value="">Select your field...</option>
+                  <option value="Humanities & Arts">Humanities &amp; Arts</option>
+                  <option value="Social Sciences">Social Sciences</option>
+                  <option value="Business & Management">Business &amp; Management</option>
+                  <option value="STEM / Engineering">STEM / Engineering</option>
+                  <option value="Medicine & Health">Medicine &amp; Health</option>
+                  <option value="Education / Law / Other">Education / Law / Other</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="preExp">Prior AI Experience Level <span class="req-star">*</span></label>
+                <select id="preExp" name="experienceLevel" class="field-select" required>
+                  <option value="">Select your level...</option>
+                  <option value="Beginner (rarely or never used)">Beginner (rarely or never used)</option>
+                  <option value="Occasional (a few times a month)">Occasional (a few times a month)</option>
+                  <option value="Regular (weekly for coursework)">Regular (weekly for coursework)</option>
+                  <option value="Experienced (daily across tasks)">Experienced (daily across tasks)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Which free AI tools have you used for studying before? (Select all that apply)</span>
+              <div class="choice-grid">
+                <label class="choice-label"><input type="checkbox" name="preTools" value="ChatGPT"> ChatGPT</label>
+                <label class="choice-label"><input type="checkbox" name="preTools" value="Google Gemini"> Google Gemini</label>
+                <label class="choice-label"><input type="checkbox" name="preTools" value="NotebookLM"> NotebookLM</label>
+                <label class="choice-label"><input type="checkbox" name="preTools" value="Perplexity AI"> Perplexity AI</label>
+                <label class="choice-label"><input type="checkbox" name="preTools" value="Semantic Scholar"> Semantic Scholar</label>
+                <label class="choice-label"><input type="checkbox" name="preTools" value="Consensus"> Consensus</label>
+                <label class="choice-label"><input type="checkbox" name="preTools" value="Elicit"> Elicit</label>
+                <label class="choice-label"><input type="checkbox" name="preTools" value="DeepL"> DeepL</label>
+                <label class="choice-label"><input type="checkbox" name="preTools" value="None yet"> None yet</label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">How confident are you using free AI tools effectively for university study? <span class="req-star">*</span></span>
+              <div class="scale-row">
+                <label class="scale-option"><input type="radio" name="preConfTools" value="1" required>1</label>
+                <label class="scale-option"><input type="radio" name="preConfTools" value="2">2</label>
+                <label class="scale-option"><input type="radio" name="preConfTools" value="3">3</label>
+                <label class="scale-option"><input type="radio" name="preConfTools" value="4">4</label>
+                <label class="scale-option"><input type="radio" name="preConfTools" value="5">5</label>
+              </div>
+              <div class="scale-anchors"><span>1 = Not confident</span><span>5 = Very confident</span></div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">How confident are you writing clear prompts that guide AI without replacing your own thinking? <span class="req-star">*</span></span>
+              <div class="scale-row">
+                <label class="scale-option"><input type="radio" name="preConfPrompt" value="1" required>1</label>
+                <label class="scale-option"><input type="radio" name="preConfPrompt" value="2">2</label>
+                <label class="scale-option"><input type="radio" name="preConfPrompt" value="3">3</label>
+                <label class="scale-option"><input type="radio" name="preConfPrompt" value="4">4</label>
+                <label class="scale-option"><input type="radio" name="preConfPrompt" value="5">5</label>
+              </div>
+              <div class="scale-anchors"><span>1 = Not confident</span><span>5 = Very confident</span></div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">How often do you check original sources before trusting AI-generated facts or citations? <span class="req-star">*</span></span>
+              <div class="scale-row">
+                <label class="scale-option"><input type="radio" name="preVerifyFreq" value="1" required>1</label>
+                <label class="scale-option"><input type="radio" name="preVerifyFreq" value="2">2</label>
+                <label class="scale-option"><input type="radio" name="preVerifyFreq" value="3">3</label>
+                <label class="scale-option"><input type="radio" name="preVerifyFreq" value="4">4</label>
+                <label class="scale-option"><input type="radio" name="preVerifyFreq" value="5">5</label>
+              </div>
+              <div class="scale-anchors"><span>1 = Never</span><span>5 = Always</span></div>
+            </div>
+          </div>
+
+          <div class="survey-block">
+            <h3>Part 2: Knowledge Check (Automatically Scored, 4 Questions)</h3>
+            <p class="survey-block-sub">Choose the single best answer for each question.</p>
+            <div id="preMcqContainer"></div>
+          </div>
+
+          <div class="survey-block">
+            <h3>Part 3: Short Prompt-Writing Task (Reviewed by Group 4)</h3>
+            <p class="survey-block-sub">This open-ended task is graded manually by our project team using a 0–5 rubric so we can compare real prompting skills before and after learning.</p>
+            <div class="field-group">
+              <label class="field-label" for="preOpenPrompt">
+                Scenario: You are struggling to understand a difficult theory from a university lecture. Write a prompt you would give a free AI tool so it helps you understand the concept actively without doing your assignment for you. <span class="req-star">*</span>
+              </label>
+              <textarea id="preOpenPrompt" name="preOpenPrompt" class="field-textarea" placeholder="Write your prompt here (do not include personal information)..." required></textarea>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn btn-primary" id="pretestSubmitBtn">Submit Pre-test</button>
+            <span style="font-size: 0.83rem; color: var(--text-muted);">Saved securely to Cloud Firestore under your anonymous session ID.</span>
+          </div>
+
+          <div id="pretestStatusBox" style="display:none;"></div>
+        </form>
+      </div>
+
+      <div class="section-footer-nav">
+        <button type="button" class="btn btn-secondary" data-nav="home">← Back to Home</button>
+        <button type="button" class="btn btn-primary" data-nav="learn">Continue to Learning Resources →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AI LEARNING RESOURCES -->
+    <section id="section-learn" class="page-section" aria-labelledby="learn-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Step 2 of 4</span>
+        <h2 id="learn-heading">AI Learning Resources</h2>
+        <p class="section-lead">
+          Explore three hands-on modules designed to help you find reliable free AI tools, write clearer prompts, and use AI responsibly in university coursework.
+        </p>
+      </div>
+
+      <div class="module-tabs" role="tablist" aria-label="Learning Modules">
+        <button type="button" class="module-tab active" role="tab" id="tab-mod-a" aria-selected="true" aria-controls="panel-mod-a" data-module="mod-a">
+          <span class="tab-letter">A</span>
+          <span>
+            <span class="module-tab-title">Discover Free AI Tools</span>
+            <span class="module-tab-sub">8 curated free tools</span>
+          </span>
+        </button>
+        <button type="button" class="module-tab" role="tab" id="tab-mod-b" aria-selected="false" aria-controls="panel-mod-b" data-module="mod-b">
+          <span class="tab-letter">B</span>
+          <span>
+            <span class="module-tab-title">Effective AI Prompting</span>
+            <span class="module-tab-sub">Before &amp; after + templates</span>
+          </span>
+        </button>
+        <button type="button" class="module-tab" role="tab" id="tab-mod-c" aria-selected="false" aria-controls="panel-mod-c" data-module="mod-c">
+          <span class="tab-letter">C</span>
+          <span>
+            <span class="module-tab-title">Critical &amp; Responsible Use</span>
+            <span class="module-tab-sub">Principles + practice</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- MODULE A: DISCOVER FREE AI TOOLS -->
+      <div id="panel-mod-a" class="module-panel active" role="tabpanel" aria-labelledby="tab-mod-a">
+        <div class="card" style="margin-bottom: 20px;">
+          <h3 style="margin-bottom: 6px;">Module A: Discover Free AI Tools</h3>
+          <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 14px;">
+            Many students only know one or two general chatbots, even though specialized free academic tools exist for literature search, source-grounded reading, and writing clarity. Filter by category or search below. <em>Note: Free-plan quotas can change over time—always verify current limits on each official website.</em>
+          </p>
+
+          <div class="filter-bar">
+            <div class="filter-pills" id="toolFilterPills" role="group" aria-label="Filter AI tools by category">
+              <button type="button" class="filter-pill active" data-filter="all">All Tools</button>
+              <button type="button" class="filter-pill" data-filter="lesser-known">Lesser-Known Gems</button>
+              <button type="button" class="filter-pill" data-filter="popular">Popular</button>
+              <button type="button" class="filter-pill" data-filter="research">Research &amp; Papers</button>
+              <button type="button" class="filter-pill" data-filter="study">General &amp; Study</button>
+              <button type="button" class="filter-pill" data-filter="writing">Writing &amp; Language</button>
+            </div>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="toolSearchInput" class="sr-only">Search free AI tools</label>
+              <input id="toolSearchInput" class="search-input" type="search" placeholder="Search tools or use cases..." />
+            </div>
+          </div>
+
+          <div class="tools-grid" id="toolsGrid"></div>
+        </div>
+      </div>
+
+      <!-- MODULE B: EFFECTIVE AI PROMPTING -->
+      <div id="panel-mod-b" class="module-panel" role="tabpanel" aria-labelledby="tab-mod-b">
+        <div class="card">
+          <h3 style="margin-bottom: 6px;">Module B: Effective AI Prompting</h3>
+          <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 18px;">
+            Free AI tools give much stronger help when you specify your <strong>role/course level</strong>, <strong>goal</strong>, <strong>constraints</strong>, and <strong>desired output format</strong>. Choose a university learning scenario below to compare a weak prompt with an improved one.
+          </p>
+
+          <div class="prompt-scenarios" id="scenarioButtons" role="group" aria-label="Select prompting scenario"></div>
+
+          <div class="compare-controls">
+            <h4 id="scenarioTitle" style="margin: 0; font-size: 1.05rem;"></h4>
+            <div class="view-toggle" id="compareViewToggle" role="group" aria-label="Comparison display mode">
+              <button type="button" class="active" data-view="both">Side-by-Side</button>
+              <button type="button" data-view="weak">Weak Only</button>
+              <button type="button" data-view="improved">Improved Only</button>
+            </div>
+          </div>
+
+          <div class="compare-grid" id="compareGrid">
+            <div class="prompt-box weak" id="weakPromptBox">
+              <div class="prompt-box-header">
+                <span class="badge badge-rose">Before • Weak Prompt</span>
+              </div>
+              <p class="prompt-quote" id="weakPromptText"></p>
+              <p style="font-size: 0.84rem; color: var(--rose-text); margin: 0;" id="weakPromptIssue"></p>
+            </div>
+
+            <div class="prompt-box improved" id="improvedPromptBox">
+              <div class="prompt-box-header">
+                <span class="badge badge-teal">After • Improved Prompt</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="copyImprovedBtn">Copy Prompt</button>
+              </div>
+              <p class="prompt-quote" id="improvedPromptText"></p>
+            </div>
+          </div>
+
+          <div class="prompt-why" id="whyItWorksBox"></div>
+
+          <div class="templates-section">
+            <h3 style="font-size: 1.12rem; margin-bottom: 6px;">Copyable Prompt Templates</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 14px;">
+              Copy any template below and replace the text inside <code>[square brackets]</code> with your own course topic or draft.
+            </p>
+            <div class="grid-2" id="templatesGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE C: CRITICAL & RESPONSIBLE AI USE -->
+      <div id="panel-mod-c" class="module-panel" role="tabpanel" aria-labelledby="tab-mod-c">
+        <div class="card" style="margin-bottom: 22px;">
+          <h3 style="margin-bottom: 6px;">Module C: Critical and Responsible AI Use</h3>
+          <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 18px;">
+            AI language models generate fluent text based on patterns—not guaranteed truth. Even paid models can invent citations, miss local context, or oversimplify complex evidence. Keep these six habits in mind whenever you study with AI.
+          </p>
+
+          <div class="principles-grid">
+            <article class="card principle-card" style="padding: 18px;">
+              <h4><span class="badge badge-blue">1</span> Verify AI Answers</h4>
+              <p>Cross-check definitions, formulas, dates, and statistics against textbooks, lecture slides, or peer-reviewed articles before relying on them.</p>
+            </article>
+            <article class="card principle-card" style="padding: 18px;">
+              <h4><span class="badge badge-blue">2</span> Check Original Sources</h4>
+              <p>Never cite a paper or statistic solely because an AI mentioned it. Open the actual article or official webpage to confirm the title, authors, and findings exist.</p>
+            </article>
+            <article class="card principle-card" style="padding: 18px;">
+              <h4><span class="badge badge-blue">3</span> Spot Unsupported Claims</h4>
+              <p>Watch for overly confident phrasing ("studies prove", "experts agree") with no named study, year, or data. Ask for evidence or verify independently.</p>
+            </article>
+            <article class="card principle-card" style="padding: 18px;">
+              <h4><span class="badge badge-blue">4</span> Keep Independent Thinking</h4>
+              <p>Use AI as a study partner to test your ideas, not a substitute for your own reasoning. Draft your thesis and key arguments first, then ask for critique.</p>
+            </article>
+            <article class="card principle-card" style="padding: 18px;">
+              <h4><span class="badge badge-blue">5</span> Protect Personal Information</h4>
+              <p>Do not paste student ID numbers, phone numbers, private messages, unpublished classmate work, or sensitive personal data into public AI tools.</p>
+            </article>
+            <article class="card principle-card" style="padding: 18px;">
+              <h4><span class="badge badge-blue">6</span> Practice Academic Integrity</h4>
+              <p>Avoid submitting AI-generated prose as your own thinking. Follow your course instructor's AI policy and acknowledge AI assistance transparently when required.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="card practice-card">
+          <div class="practice-notice" role="note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div>
+              <strong>Informal Practice Only (Not the Official Post-test):</strong> This quick self-check gives immediate explanations right here in your browser. Your answers are <strong>not saved or sent anywhere</strong>. When you finish learning, please complete the official Post-test in Step 3.
+            </div>
+          </div>
+
+          <div class="practice-header">
+            <div>
+              <h3 style="margin-bottom: 2px;">Quick Self-Check: What Would You Do?</h3>
+              <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0;">Select an answer for each scenario to see an immediate explanation.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="badge badge-blue" id="practiceScoreBadge">Score: 0 / 4</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetPracticeBtn">Reset Practice</button>
+            </div>
+          </div>
+
+          <div id="practiceContainer"></div>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button type="button" class="btn btn-secondary" data-nav="pretest">← Back to Pre-test</button>
+        <button type="button" class="btn btn-primary" data-nav="posttest">Continue to Post-test →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: POST-TEST -->
+    <section id="section-posttest" class="page-section" aria-labelledby="posttest-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Step 3 of 4</span>
+        <h2 id="posttest-heading">Post-test: Check Your Learning Progress</h2>
+        <p class="section-lead">
+          Complete this post-test after exploring Modules A, B, and C. It uses parallel questions to the pre-test and pairs automatically with your earlier submission using the same anonymous browser ID.
+        </p>
+      </div>
+
+      <div class="card form-card">
+        <div class="session-banner" id="posttestSessionBanner">
+          <span><strong>Anonymous Session:</strong> Initializing secure connection...</span>
+        </div>
+
+        <div id="posttestSubmittedView" style="display:none;"></div>
+
+        <form id="posttestForm" novalidate>
+          <div class="survey-block">
+            <h3>Part 1: Updated Confidence &amp; Study Habits</h3>
+            <p class="survey-block-sub">Rate your confidence and intentions now that you have explored the learning modules.</p>
+
+            <div class="field-group">
+              <span class="field-label">How confident are you now using free AI tools effectively for university study? <span class="req-star">*</span></span>
+              <div class="scale-row">
+                <label class="scale-option"><input type="radio" name="postConfTools" value="1" required>1</label>
+                <label class="scale-option"><input type="radio" name="postConfTools" value="2">2</label>
+                <label class="scale-option"><input type="radio" name="postConfTools" value="3">3</label>
+                <label class="scale-option"><input type="radio" name="postConfTools" value="4">4</label>
+                <label class="scale-option"><input type="radio" name="postConfTools" value="5">5</label>
+              </div>
+              <div class="scale-anchors"><span>1 = Not confident</span><span>5 = Very confident</span></div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">How confident are you now writing clear prompts that guide AI without replacing your own thinking? <span class="req-star">*</span></span>
+              <div class="scale-row">
+                <label class="scale-option"><input type="radio" name="postConfPrompt" value="1" required>1</label>
+                <label class="scale-option"><input type="radio" name="postConfPrompt" value="2">2</label>
+                <label class="scale-option"><input type="radio" name="postConfPrompt" value="3">3</label>
+                <label class="scale-option"><input type="radio" name="postConfPrompt" value="4">4</label>
+                <label class="scale-option"><input type="radio" name="postConfPrompt" value="5">5</label>
+              </div>
+              <div class="scale-anchors"><span>1 = Not confident</span><span>5 = Very confident</span></div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">How likely are you to verify original sources before trusting AI-generated facts or citations? <span class="req-star">*</span></span>
+              <div class="scale-row">
+                <label class="scale-option"><input type="radio" name="postVerifyFreq" value="1" required>1</label>
+                <label class="scale-option"><input type="radio" name="postVerifyFreq" value="2">2</label>
+                <label class="scale-option"><input type="radio" name="postVerifyFreq" value="3">3</label>
+                <label class="scale-option"><input type="radio" name="postVerifyFreq" value="4">4</label>
+                <label class="scale-option"><input type="radio" name="postVerifyFreq" value="5">5</label>
+              </div>
+              <div class="scale-anchors"><span>1 = Very unlikely</span><span>5 = Always</span></div>
+            </div>
+          </div>
+
+          <div class="survey-block">
+            <h3>Part 2: Comparable Knowledge Check (Automatically Scored, 4 Questions)</h3>
+            <p class="survey-block-sub">Parallel scenarios covering prompting, verification, free academic tools, and privacy.</p>
+            <div id="postMcqContainer"></div>
+          </div>
+
+          <div class="survey-block">
+            <h3>Part 3: Short Prompt-Writing Task (Reviewed by Group 4)</h3>
+            <p class="survey-block-sub">Comparable to the pre-test task; graded manually by Group 4 on the same 0–5 rubric.</p>
+            <div class="field-group">
+              <label class="field-label" for="postOpenPrompt">
+                Scenario: You wrote a rough draft paragraph for an argumentative university essay and want a free AI tool to check your reasoning and spot weak evidence without rewriting your paragraph. Write the exact prompt you would use. <span class="req-star">*</span>
+              </label>
+              <textarea id="postOpenPrompt" name="postOpenPrompt" class="field-textarea" placeholder="Write your prompt here (do not include personal information)..." required></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="postNextTool">Which free AI tool or strategy from this website do you plan to try next? (Optional)</label>
+              <input id="postNextTool" name="postNextTool" type="text" class="field-input" placeholder="e.g., NotebookLM for lecture PDFs, Consensus for finding peer-reviewed studies..." />
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn btn-primary" id="posttestSubmitBtn">Submit Post-test</button>
+            <span style="font-size: 0.83rem; color: var(--text-muted);">Automatically paired with your Pre-test if completed in the same browser.</span>
+          </div>
+
+          <div id="posttestStatusBox" style="display:none;"></div>
+        </form>
+      </div>
+
+      <div class="section-footer-nav">
+        <button type="button" class="btn btn-secondary" data-nav="learn">← Back to Learning Resources</button>
+        <button type="button" class="btn btn-primary" data-nav="feedback">Continue to Feedback →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FEEDBACK -->
+    <section id="section-feedback" class="page-section" aria-labelledby="feedback-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Step 4 of 4</span>
+        <h2 id="feedback-heading">Help Us Improve This Website</h2>
+        <p class="section-lead">
+          Your honest feedback helps Chen, Timmy, and Sarah improve this resource for other students. Share suggestions, recommend free AI tools you love, or report anything that was unclear. <strong>No name, student ID, or email is collected.</strong>
+        </p>
+      </div>
+
+      <div class="card form-card">
+        <div class="session-banner" id="feedbackSessionBanner">
+          <span><strong>Anonymous Feedback:</strong> Initializing secure connection...</span>
+        </div>
+
+        <div id="feedbackSubmittedView" style="display:none;"></div>
+
+        <form id="feedbackForm" novalidate>
+          <div class="field-group">
+            <span class="field-label">1. How useful was this website overall? <span class="req-star">*</span></span>
+            <div class="scale-row">
+              <label class="scale-option"><input type="radio" name="fbUseful" value="1" required>1</label>
+              <label class="scale-option"><input type="radio" name="fbUseful" value="2">2</label>
+              <label class="scale-option"><input type="radio" name="fbUseful" value="3">3</label>
+              <label class="scale-option"><input type="radio" name="fbUseful" value="4">4</label>
+              <label class="scale-option"><input type="radio" name="fbUseful" value="5">5</label>
+            </div>
+            <div class="scale-anchors"><span>1 = Not useful</span><span>5 = Extremely useful</span></div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">2. Which learning resource helped you most? <span class="req-star">*</span></span>
+            <div class="choice-stack">
+              <label class="choice-label"><input type="radio" name="fbMostHelpful" value="Module A: Discover Free AI Tools" required> Module A: Discover Free AI Tools</label>
+              <label class="choice-label"><input type="radio" name="fbMostHelpful" value="Module B: Effective AI Prompting"> Module B: Effective AI Prompting (Before &amp; After + Templates)</label>
+              <label class="choice-label"><input type="radio" name="fbMostHelpful" value="Module C: Critical & Responsible AI Use"> Module C: Critical &amp; Responsible AI Use (Principles + Practice)</label>
+              <label class="choice-label"><input type="radio" name="fbMostHelpful" value="All modules equally"> All modules equally</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="fbUnclear">3. What was difficult or unclear? (Optional)</label>
+            <textarea id="fbUnclear" name="fbUnclear" class="field-textarea" placeholder="Tell us if any section, instruction, or example was confusing..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="fbRecommend">4. What other free AI resources would you recommend? (Optional)</label>
+            <input id="fbRecommend" name="fbRecommend" type="text" class="field-input" placeholder="Tool names or study tips you find helpful..." />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="fbImprove">5. What should we improve? (Optional)</label>
+            <textarea id="fbImprove" name="fbImprove" class="field-textarea" placeholder="Suggestions for design, examples, or future topics..."></textarea>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn btn-primary" id="feedbackSubmitBtn">Submit Anonymous Feedback</button>
+            <span style="font-size: 0.83rem; color: var(--text-muted);">Please do not include personal identifying information.</span>
+          </div>
+
+          <div id="feedbackStatusBox" style="display:none;"></div>
+        </form>
+      </div>
+
+      <div class="section-footer-nav">
+        <button type="button" class="btn btn-secondary" data-nav="posttest">← Back to Post-test</button>
+        <button type="button" class="btn btn-secondary" data-nav="home">Return to Home ⌂</button>
+      </div>
+    </section>
+
+    <!-- PRIVATE SECTION: GROUP 4 ADMIN DASHBOARD -->
+    <section id="section-admin" class="page-section" aria-labelledby="admin-heading">
+      <div class="section-header">
+        <span class="section-eyebrow">Private Research Portal • Group 4 Only</span>
+        <h2 id="admin-heading">Group 4 Administrator Dashboard</h2>
+        <p class="section-lead">
+          Restricted to authorized Group 4 administrators (Chen, Timmy, and Sarah). Requires Firebase Email/Password authentication and database-level authorization in Cloud Firestore.
+        </p>
+      </div>
+
+      <!-- Admin Sign-In Card -->
+      <div class="card" id="adminLoginCard" style="max-width: 480px;">
+        <h3 style="margin-bottom: 6px;">Administrator Sign In</h3>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
+          Sign in with your authorized Group 4 Firebase admin account. Credentials are never stored in the website code.
+        </p>
+        <form id="adminLoginForm" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="adminEmail">Admin Email</label>
+            <input id="adminEmail" type="email" class="field-input" autocomplete="username" required placeholder="admin@example.com" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="adminPassword">Password</label>
+            <input id="adminPassword" type="password" class="field-input" autocomplete="current-password" required placeholder="Enter password" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="adminLoginBtn">Sign In to Dashboard</button>
+          <div id="adminLoginStatus" style="display:none;"></div>
+        </form>
+      </div>
+
+      <!-- Authenticated Admin Dashboard Panel -->
+      <div id="adminDashboardPanel" style="display:none;">
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="form-toolbar" style="margin-bottom: 16px;">
+            <div>
+              <span class="badge badge-teal">Authorized Admin</span>
+              <span id="adminUserEmail" style="margin-left: 8px; font-size: 0.88rem; color: var(--text-secondary);"></span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="adminRefreshBtn">Refresh Data</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="adminExportCsvBtn">Export Paired CSV</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="adminSignOutBtn">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="admin-kpi-grid" id="adminKpiGrid"></div>
+
+          <h3 style="margin-bottom: 6px;">Paired Pre-test &amp; Post-test Results (with Manual Prompt Grading)</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px;">
+            Participants are matched automatically by anonymous Firebase UID. Click <strong>Grade</strong> on any row to score open-ended prompt-writing responses (0–5 rubric).
+          </p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Anon ID</th>
+                  <th>Field</th>
+                  <th>Pre MCQ (/4)</th>
+                  <th>Post MCQ (/4)</th>
+                  <th>MCQ Change</th>
+                  <th>Pre Open (/5)</th>
+                  <th>Post Open (/5)</th>
+                  <th>Total Change</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminPairedTbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Inline Manual Grading Drawer -->
+          <div id="gradingDrawer" class="grading-drawer" style="display:none;">
+            <div class="form-toolbar" style="margin-bottom: 14px;">
+              <h4 id="gradingDrawerTitle" style="margin: 0;">Manual Grading</h4>
+              <button type="button" class="btn btn-secondary btn-sm" id="closeGradingBtn">Close</button>
+            </div>
+            <div class="grid-2">
+              <div>
+                <h4 style="font-size: 0.94rem; margin-bottom: 6px;">Pre-test Open Prompt Response</h4>
+                <div class="prompt-response-box" id="gradePrePromptText">No pre-test submitted.</div>
+                <div class="field-group">
+                  <label class="field-label" for="gradePreScore">Pre-test Manual Score (0–5)</label>
+                  <input id="gradePreScore" type="number" min="0" max="5" step="0.5" class="field-input" placeholder="0 to 5" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="gradePreNote">Pre-test Grading Note (Optional)</label>
+                  <input id="gradePreNote" type="text" class="field-input" placeholder="e.g., Clear role + constraints" />
+                </div>
+              </div>
+              <div>
+                <h4 style="font-size: 0.94rem; margin-bottom: 6px;">Post-test Open Prompt Response</h4>
+                <div class="prompt-response-box" id="gradePostPromptText">No post-test submitted.</div>
+                <div class="field-group">
+                  <label class="field-label" for="gradePostScore">Post-test Manual Score (0–5)</label>
+                  <input id="gradePostScore" type="number" min="0" max="5" step="0.5" class="field-input" placeholder="0 to 5" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="gradePostNote">Post-test Grading Note (Optional)</label>
+                  <input id="gradePostNote" type="text" class="field-input" placeholder="e.g., Strong non-rewrite constraint" />
+                </div>
+              </div>
+            </div>
+            <div class="submit-row" style="margin-top: 8px; padding-top: 12px;">
+              <button type="button" class="btn btn-primary btn-sm" id="saveManualGradeBtn">Save Manual Grades</button>
+              <span id="gradingSaveStatus" style="font-size: 0.85rem; color: var(--text-muted);"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 6px;">Participant Feedback</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px;">
+            Anonymous suggestions, unclear items, and recommended free AI tools submitted by students.
+          </p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Anon ID</th>
+                  <th>Usefulness (1–5)</th>
+                  <th>Most Helpful Module</th>
+                  <th>Unclear / Difficult</th>
+                  <th>Recommended Tools</th>
+                  <th>Improvements</th>
+                </tr>
+              </thead>
+              <tbody id="adminFeedbackTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button type="button" class="btn btn-secondary" data-nav="home">← Return to Student Site</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>AI Learning for Everyone</h3>
+        <p>Integrated Collaborative Writing Project — Group 4</p>
+        <p>Grand Topic: <em>AI in Education: Equal Opportunity or New Inequality?</em></p>
+        <p style="margin-bottom: 0;">Created by <strong>Chen, Timmy, and Sarah</strong> for university students in Taiwan.</p>
+      </div>
+      <div class="footer-ethics">
+        <strong style="color: #ffffff; display: block; margin-bottom: 4px;">Privacy &amp; Research Ethics Notice</strong>
+        Participation is voluntary. We collect no names, student IDs, or email addresses. Anonymous Firebase browser IDs pair your Pre-test and Post-test automatically (clearing cookies or switching browsers creates a new ID). Responses are stored in Cloud Firestore for Group 4's aggregate class analysis.
+        <div>
+          <button type="button" class="footer-admin-btn" data-nav="admin">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Group 4 Admin Dashboard
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- LIVE TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Official Firebase Web SDK (Compat CDN — no build tools required) -->
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+
+  <!-- =========================================================
+       JAVASCRIPT — VANILLA JS + FIREBASE AUTH & CLOUD FIRESTORE
+       ========================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* =======================================================
+         1. FIREBASE WEB APP CONFIGURATION (PUBLIC CLIENT CONFIG)
+         Replace the placeholder strings below with your Firebase
+         project's Web App config from Firebase Console > Project
+         Settings > General > Your apps > Web app.
+         Note: Never place admin passwords or service account keys
+         here. Database access is enforced by Firestore Security Rules.
+         ======================================================= */
+      var FIREBASE_CONFIG = {
+        apiKey: "AIzaSyCEDNAJS-PBd1PlGiZvpBnVSCK1iEFYiIM",
+        authDomain: "group4-ai-learning.firebaseapp.com",
+        projectId: "group4-ai-learning",
+        storageBucket: "group4-ai-learning.firebasestorage.app",
+        messagingSenderId: "1097581830981",
+        appId: "1:1097581830981:web:d4b7eb8468dd4b80c5942c"
+      };
+
+      /* =======================================================
+         1B. MATCHED PRE-TEST & POST-TEST MCQ ITEMS (AUTO-SCORED)
+         ======================================================= */
+      var PRETEST_MCQS = [
+        {
+          id: "pre_q1",
+          question: "1. Which prompt is most effective when asking a free AI tool to explain a difficult lecture concept?",
+          options: [
+            "Explain supply and demand.",
+            "I am a first-year university student. Explain 'price elasticity' in under 150 words with one everyday student example, then ask me 2 short questions to check my understanding.",
+            "Write a 1,000-word essay about economics so I can memorize it.",
+            "Tell me everything about microeconomics."
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "pre_q2",
+          question: "2. A free AI chatbot gives you a statistic and cites '(Lin & Wu, 2023)' for your term paper. What should you do first?",
+          options: [
+            "Paste the citation directly into your bibliography because it looks properly formatted.",
+            "Ask the same chatbot 'Are you sure?' and use it if it agrees.",
+            "Search for the original article on an academic database (such as Semantic Scholar or Consensus) to verify the study and number actually exist.",
+            "Remove the year so your professor will not notice."
+          ],
+          correctIndex: 2
+        },
+        {
+          id: "pre_q3",
+          question: "3. You need real peer-reviewed studies for a research paper without paying for an AI subscription. Which type of free tool is best suited for finding real academic literature?",
+          options: [
+            "A specialized free academic search tool such as Semantic Scholar, Consensus, or Elicit.",
+            "An image generator.",
+            "A general chatbot asked to list studies from memory without web links.",
+            "None—peer-reviewed research can only be found with paid AI plans."
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "pre_q4",
+          question: "4. Which habit best protects academic integrity when using free AI tools on a university essay?",
+          options: [
+            "Having AI generate the full essay and changing a few adjectives.",
+            "Drafting your own thesis and outline first, then asking AI to point out logical gaps without rewriting your text.",
+            "Submitting AI-written paragraphs whenever your course syllabus does not mention AI.",
+            "Pasting a classmate's draft into AI and asking it to paraphrase."
+          ],
+          correctIndex: 1
+        }
+      ];
+
+      var POSTTEST_MCQS = [
+        {
+          id: "post_q1",
+          question: "1. You have rough bullet-point notes for an essay and want a free AI tool to help organize them without replacing your own thinking. Which prompt is strongest?",
+          options: [
+            "Write a complete essay outline and introduction about AI in education.",
+            "Here are my rough notes and thesis: [notes]. Do NOT write new paragraphs for me. Group my points into a logical 4-section outline and flag where I still need scholarly evidence.",
+            "Make my notes sound smarter and longer.",
+            "Give me a generic 5-paragraph essay template."
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "post_q2",
+          question: "2. An AI answer claims 'Studies prove 85% of university students prefer online textbooks' with no named study, year, or link. What is the most responsible next step?",
+          options: [
+            "Treat it as an unsupported claim and search for actual peer-reviewed data before using it.",
+            "Include it in your presentation because percentages usually come from real surveys.",
+            "Rephrase it as 'Most experts agree' so you do not need a citation.",
+            "Trust it if the AI uses confident academic vocabulary."
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "post_q3",
+          question: "3. You have 5 course lecture PDFs and want source-grounded Q&A or a study guide based strictly on your own readings. Which free tool is specifically built for this?",
+          options: [
+            "A basic translation tool only.",
+            "NotebookLM (Gemini Notebook), which grounds answers in the documents you upload.",
+            "Asking a chatbot without uploading or referencing your readings.",
+            "Only paid enterprise software can read uploaded PDFs."
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "post_q4",
+          question: "4. Which of the following should you NEVER paste into a public free AI chatbot?",
+          options: [
+            "A public textbook definition you want explained in simpler language.",
+            "A short practice paragraph you wrote yourself with no identifying details.",
+            "Personal identifying data such as student ID numbers, phone numbers, or confidential survey responses from classmates.",
+            "A list of general brainstorming questions for a class debate."
+          ],
+          correctIndex: 2
+        }
+      ];
+
+      /* =======================================================
+         2. VERIFIED FREE AI TOOLS DATA (MODULE A)
+         ======================================================= */
+      var AI_TOOLS = [
+        {
+          id: "notebooklm",
+          name: "NotebookLM (Gemini Notebook)",
+          tierTag: "Lesser-Known Gem",
+          categories: ["lesser-known", "study", "research"],
+          purpose: "Source-grounded study notebook for your own PDFs, slides, and docs",
+          useCase: "Upload 4–5 course readings or lecture PDFs and ask for a study guide, key concept comparisons, or an Audio Overview to review before midterms.",
+          advantages: "Grounds answers directly in the sources you upload, reducing off-topic hallucinations and helping you trace claims back to your readings.",
+          limitations: "Free with a Google account; free tier has usage caps on notebooks, sources per notebook, and daily queries (higher limits and team sharing require paid Google AI plans).",
+          url: "https://notebooklm.google.com/"
+        },
+        {
+          id: "perplexity",
+          name: "Perplexity AI",
+          tierTag: "Lesser-Known Gem",
+          categories: ["lesser-known", "research"],
+          purpose: "Real-time AI answer engine with clickable web citations",
+          useCase: "Research current policy debates or technology topics and click directly into the cited articles to verify background facts.",
+          advantages: "Provides inline source links for answers, making fact-checking much faster than standard chatbots without web citations.",
+          limitations: "Free Standard tier does not include advanced Pro models or Pro features, and file uploads are limited (40 MB max file size).",
+          url: "https://www.perplexity.ai/"
+        },
+        {
+          id: "semantic-scholar",
+          name: "Semantic Scholar",
+          tierTag: "Lesser-Known Gem",
+          categories: ["lesser-known", "research"],
+          purpose: "Free AI-powered academic paper search and discovery",
+          useCase: "Search across over 200 million scholarly papers to find foundational studies, citation links, and build reading lists for term papers.",
+          advantages: "Completely free for students and researchers, focused specifically on real academic literature rather than general web chatter.",
+          limitations: "Designed for paper search, citation discovery, and reading lists—not for open-ended chat tutoring or essay feedback.",
+          url: "https://www.semanticscholar.org/"
+        },
+        {
+          id: "consensus",
+          name: "Consensus",
+          tierTag: "Lesser-Known Gem",
+          categories: ["lesser-known", "research"],
+          purpose: "AI academic search engine built on peer-reviewed research",
+          useCase: "Ask a research question (e.g., 'Does spaced repetition improve exam retention?') to locate peer-reviewed papers and see how findings compare.",
+          advantages: "Searches over 400 million peer-reviewed papers and retrieves real research literature before synthesizing answers.",
+          limitations: "Free tier ($0/mo) includes basic paper search and 10 Pro AI messages per month; unlimited Pro messages and Deep reviews require a paid plan.",
+          url: "https://consensus.app/"
+        },
+        {
+          id: "elicit",
+          name: "Elicit",
+          tierTag: "Lesser-Known Gem",
+          categories: ["lesser-known", "research"],
+          purpose: "AI research assistant for literature screening and summaries",
+          useCase: "Quickly scan relevant studies across 138 million papers and compare abstracts when narrowing down a research paper topic.",
+          advantages: "Helps students organize literature discovery systematically instead of manually opening dozens of unrelated search results.",
+          limitations: "Free Basic plan includes unlimited paper search and basic summaries; Research Agent, Reports, and Systematic Reviews share a limited monthly usage pool.",
+          url: "https://elicit.com/"
+        },
+        {
+          id: "gemini",
+          name: "Google Gemini",
+          tierTag: "Popular",
+          categories: ["popular", "study", "writing"],
+          purpose: "General-purpose AI assistant for explanations, brainstorming, and study planning",
+          useCase: "Break down unfamiliar theories in plain English or Traditional Chinese, generate practice quiz questions, and outline presentation sections.",
+          advantages: "Accessible with a standard Google account, handles multilingual prompts smoothly, and supports everyday study workflows.",
+          limitations: "Free tier covers core features; higher usage limits, expanded model access, and certain advanced tools require paid Google AI plans.",
+          url: "https://gemini.google.com/"
+        },
+        {
+          id: "chatgpt",
+          name: "ChatGPT",
+          tierTag: "Popular",
+          categories: ["popular", "study", "writing"],
+          purpose: "Conversational AI tutor for concept explanation and iterative drafting",
+          useCase: "Role-play as a Socratic tutor who asks follow-up questions on your draft argument or explains coding/statistics errors step by step.",
+          advantages: "Flexible for dialogue-based learning, brainstorming, and step-by-step explanations across many academic subjects.",
+          limitations: "Free tier includes message and tool usage limits; default models and quotas can change over time, and higher limits require paid plans.",
+          url: "https://chatgpt.com/"
+        },
+        {
+          id: "deepl",
+          name: "DeepL Translator & Write",
+          tierTag: "Popular",
+          categories: ["popular", "writing"],
+          purpose: "High-accuracy translation and academic writing clarity support",
+          useCase: "Compare English academic passages with Traditional Chinese to check comprehension, or polish awkward phrasing in English essays.",
+          advantages: "Produces natural, context-aware translations and helps non-native English writers refine tone and grammar without rewriting their ideas.",
+          limitations: "Free web/app version has character and document translation limits; higher quotas and Write Pro require paid plans (check DeepL's current plan page for exact limits).",
+          url: "https://www.deepl.com/en/translator"
+        }
+      ];
+
+      /* =======================================================
+         3. PROMPT COMPARISON DATA (MODULE B)
+         ======================================================= */
+      var PROMPT_SCENARIOS = [
+        {
+          id: "explain",
+          label: "1. Explain a Difficult Concept",
+          title: "Asking AI to Explain a Difficult Concept",
+          weak: "Explain opportunity cost.",
+          weakIssue: "Too vague: produces a generic textbook paragraph that may not match your course level or check whether you actually understood it.",
+          improved: "I am a first-year university student taking Introductory Economics. Explain 'opportunity cost' in simple language under 150 words, give one realistic example about a college student's time or budget, and finish with 2 short check-for-understanding questions (wait for my answers before revealing the solutions).",
+          why: "Specifies your academic level, sets a readable length limit, requests a relatable student example, and turns passive reading into active recall."
+        },
+        {
+          id: "brainstorm",
+          label: "2. Guide Brainstorming",
+          title: "Asking AI to Guide Brainstorming",
+          weak: "Give me essay topics about AI in education.",
+          weakIssue: "Generates broad, cliché topics and skips your own interests, major, or local context in Taiwan.",
+          improved: "I am writing a 1,200-word university essay on 'AI in Education: Equal Opportunity or New Inequality?' I am interested in how university students in Taiwan use free vs. paid AI tools. Suggest 5 specific, debatable research angles—not full essays—and for each angle, list one potential counterargument I should consider.",
+          why: "Provides your assignment scope, personal focus, and local context while explicitly asking for angles and counterarguments instead of completed writing."
+        },
+        {
+          id: "organize",
+          label: "3. Organize Original Ideas",
+          title: "Asking AI to Organize Original Ideas",
+          weak: "Write an outline for my paper about free AI tools.",
+          weakIssue: "Hands over the thinking to AI, resulting in a generic structure that does not reflect your own notes or thesis.",
+          improved: "Here are my rough notes and thesis: [paste your bullet points]. Do not write new paragraphs for me. Instead, group my ideas into a logical 4-section essay outline, point out any repeated points, and highlight where I still need scholarly evidence to support my claims.",
+          why: "Starts from your own ideas, sets a clear boundary ('do not write new paragraphs'), and uses AI to improve structure and spot evidence gaps."
+        },
+        {
+          id: "followup",
+          label: "4. Ask Follow-up Questions",
+          title: "Asking AI to Ask Follow-up Questions",
+          weak: "Help me prepare for my class presentation on AI literacy.",
+          weakIssue: "Usually returns a long checklist of generic tips instead of helping you practice answering tough audience questions.",
+          improved: "I am preparing a 5-minute group presentation about helping university students use free AI tools effectively. Act as a curious professor and ask me one challenging follow-up question at a time about my project design. After I reply, give brief feedback on my clarity and ask the next question.",
+          why: "Assigns a clear interactive role and enforces one-question-at-a-time practice so you strengthen your own speaking and reasoning."
+        },
+        {
+          id: "critique",
+          label: "5. Check Arguments",
+          title: "Checking Arguments Without Replacing Student Thinking",
+          weak: "Fix my paragraph and make it sound more academic.",
+          weakIssue: "Often rewrites your entire paragraph in an artificial voice, erasing your ownership and risking academic integrity issues.",
+          improved: "Read my draft paragraph below: [paste your paragraph]. Do NOT rewrite it for me. Instead, list: (1) where my reasoning is unclear or jumps to a conclusion, (2) one assumption that needs evidence, and (3) two specific questions I can answer to strengthen the argument myself.",
+          why: "Protects your authorship by forbidding full rewrites while giving targeted, actionable critique you can apply on your own."
+        }
+      ];
+
+      var PROMPT_TEMPLATES = [
+        {
+          title: "Concept Breakdown + Self-Quiz",
+          text: "I am studying [course name]. Explain [concept] in plain language with one everyday university example. Keep it under 150 words, then ask me 2 short practice questions to test my understanding."
+        },
+        {
+          title: "Reading Comprehension Companion",
+          text: "Here is a paragraph from my course reading that I find confusing: [paste excerpt]. Break down the main claim in 3 bullet points, define any technical terms, and suggest 1 question I should ask in class."
+        },
+        {
+          title: "Argument & Evidence Checker",
+          text: "Review my draft thesis and supporting points below: [paste draft]. Do not rewrite my text. Identify the weakest logical link, note any unsupported claims, and suggest what kind of peer-reviewed evidence I should look for."
+        },
+        {
+          title: "Bilingual Term & Tone Check",
+          text: "I wrote this short English academic paragraph: [paste text]. Keep my original meaning and voice, but list up to 3 sentences that sound unnatural or unclear, and explain why—so I can revise them myself."
+        }
+      ];
+
+      /* =======================================================
+         4. INFORMAL PRACTICE ACTIVITY DATA (MODULE C)
+         ======================================================= */
+      var PRACTICE_QUESTIONS = [
+        {
+          id: "q1",
+          question: "1. A free AI chatbot gives you a persuasive statistic and cites '(Lin & Chen, 2023)' for your term paper. What is the best next step?",
+          options: [
+            "Copy the citation directly into your reference list because the format looks academic.",
+            "Search for the original article (e.g., on Semantic Scholar or Consensus) to verify the paper exists and check the actual statistic.",
+            "Ask the same chatbot 'Are you sure?' and trust it if it says yes."
+          ],
+          correctIndex: 1,
+          explanation: "AI models can fabricate realistic-looking citations or misquote numbers—and asking the same chatbot if it is sure does not verify the fact. Always check the original source."
+        },
+        {
+          id: "q2",
+          question: "2. You want feedback on a messy draft before a deadline, while keeping the work genuinely your own. Which prompt is most responsible?",
+          options: [
+            "'Rewrite this entire essay in fluent academic English so it gets an A.'",
+            "'List 3 places where my argument lacks evidence or clear transitions, without rewriting my paragraphs.'",
+            "'Add two extra body paragraphs with citations so I hit the word count.'"
+          ],
+          correctIndex: 1,
+          explanation: "Asking for targeted feedback without full rewrites keeps you in control of the thinking and writing while helping you improve your own draft."
+        },
+        {
+          id: "q3",
+          question: "3. Which of the following should you AVOID pasting into a public free AI chatbot?",
+          options: [
+            "A general economics concept from an introductory textbook.",
+            "A classmate's private personal information, student ID number, and confidential survey responses.",
+            "A short practice paragraph you wrote yourself with no personal details."
+          ],
+          correctIndex: 1,
+          explanation: "Never share personally identifiable information, student IDs, or confidential data in public AI tools."
+        },
+        {
+          id: "q4",
+          question: "4. You need peer-reviewed studies to support a research claim, but you do not have a paid AI subscription. Which strategy is strongest?",
+          options: [
+            "Use a free academic search tool like Semantic Scholar, Consensus, or Elicit to find real papers, then read the abstracts and full texts yourself.",
+            "Give up on academic sources because free tools cannot access research papers.",
+            "Ask a general chatbot to summarize 10 studies from memory without checking any links."
+          ],
+          correctIndex: 0,
+          explanation: "Specialized free academic tools connect directly to real scholarly databases, helping bridge the gap without requiring paid subscriptions."
+        }
+      ];
+
+      /* =======================================================
+         5. APPLICATION STATE & FIREBASE HANDLES
+         ======================================================= */
+      var fbApp = null;
+      var fbAuth = null;
+      var fbDb = null;
+
+      var state = {
+        theme: "light",
+        currentSection: "home",
+        visitedSections: { home: true },
+        currentModule: "mod-a",
+        toolFilter: "all",
+        toolSearch: "",
+        scenarioId: "explain",
+        compareView: "both",
+        practiceAnswers: {},
+        firebaseReady: false,
+        firebaseError: "",
+        user: null,
+        isAdmin: false,
+        submissions: {
+          pretest: null,
+          posttest: null,
+          feedback: null
+        },
+        adminData: {
+          pretests: {},
+          posttests: {},
+          feedback: []
+        },
+        gradingUid: null
+      };
+
+      /* =======================================================
+         6. HELPER UTILITIES
+         ======================================================= */
+      var toastTimer = null;
+      function showToast(message) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2300);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(successMsg || "Copied to clipboard!"); },
+            function () { fallbackCopy(text, successMsg); }
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.top = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          var ok = document.execCommand("copy");
+          showToast(ok ? (successMsg || "Copied to clipboard!") : "Please select and copy the text manually.");
+        } catch (err) {
+          showToast("Please select and copy the text manually.");
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function isFirebaseConfigured() {
+        return typeof firebase !== "undefined" &&
+          FIREBASE_CONFIG.apiKey &&
+          FIREBASE_CONFIG.apiKey.indexOf("YOUR_FIREBASE_") === -1 &&
+          FIREBASE_CONFIG.projectId &&
+          FIREBASE_CONFIG.projectId.indexOf("YOUR_FIREBASE_") === -1;
+      }
+
+      /* =======================================================
+         7. FIREBASE AUTH (ANONYMOUS + ADMIN) & FIRESTORE SYNC
+         ======================================================= */
+      function initFirebase() {
+        if (!isFirebaseConfigured()) {
+          state.firebaseReady = false;
+          state.firebaseError = "Firebase is not configured yet. Replace the placeholder values in FIREBASE_CONFIG with your Firebase project's web config to enable live submissions.";
+          updateAllSessionBanners();
+          return;
+        }
+
+        try {
+          fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+          fbAuth = firebase.auth();
+          fbDb = firebase.firestore();
+          state.firebaseReady = true;
+          state.firebaseError = "";
+
+          fbAuth.onAuthStateChanged(function (user) {
+            state.user = user;
+            if (!user) {
+              fbAuth.signInAnonymously().catch(function (err) {
+                state.firebaseError = "Anonymous sign-in failed: " + (err.message || "Check Firebase Auth settings.");
+                updateAllSessionBanners();
+              });
+              return;
+            }
+
+            if (user.isAnonymous) {
+              state.isAdmin = false;
+              updateAdminViewState();
+              loadOwnSubmissions(user.uid);
+            } else {
+              verifyAdminRole(user);
+            }
+            updateAllSessionBanners();
+          });
+        } catch (err) {
+          state.firebaseReady = false;
+          state.firebaseError = "Firebase initialization error: " + (err.message || "Unknown error");
+          updateAllSessionBanners();
+        }
+      }
+
+      function updateAllSessionBanners() {
+        var ids = ["pretestSessionBanner", "posttestSessionBanner", "feedbackSessionBanner"];
+        ids.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          if (!state.firebaseReady) {
+            el.className = "session-banner warn";
+            el.innerHTML = "<span><strong>Setup Required:</strong> " + escapeHtml(state.firebaseError) + "</span>";
+          } else if (state.firebaseError) {
+            el.className = "session-banner warn";
+            el.innerHTML = "<span><strong>Connection Issue:</strong> " + escapeHtml(state.firebaseError) + "</span>";
+          } else if (state.user && state.user.isAnonymous) {
+            el.className = "session-banner";
+            el.innerHTML = "<span><strong>Anonymous Session Active:</strong> Automatically paired via browser ID <code>" + escapeHtml(state.user.uid.slice(0, 8)) + "…</code> (no name or email collected).</span>";
+          } else if (state.user && !state.user.isAnonymous) {
+            el.className = "session-banner warn";
+            el.innerHTML = "<span><strong>Admin Account Signed In:</strong> Sign out of the Admin Dashboard before testing student anonymous submissions.</span>";
+          } else {
+            el.className = "session-banner";
+            el.innerHTML = "<span><strong>Anonymous Session:</strong> Connecting securely to Firebase...</span>";
+          }
+        });
+      }
+
+      function loadOwnSubmissions(uid) {
+        if (!fbDb || !uid) return;
+        Promise.all([
+          fbDb.collection("pretests").doc(uid).get(),
+          fbDb.collection("posttests").doc(uid).get(),
+          fbDb.collection("feedback").doc(uid).get()
+        ]).then(function (snaps) {
+          state.submissions.pretest = snaps[0].exists ? snaps[0].data() : null;
+          state.submissions.posttest = snaps[1].exists ? snaps[1].data() : null;
+          state.submissions.feedback = snaps[2].exists ? snaps[2].data() : null;
+          renderSubmittedLocks();
+          updateJourneyStepper();
+        }).catch(function () {
+          // Keep forms interactive; submission handler reports any write error clearly
+        });
+      }
+
+      function renderSubmittedLocks() {
+        // Pre-test lock
+        var preForm = document.getElementById("pretestForm");
+        var preView = document.getElementById("pretestSubmittedView");
+        if (state.submissions.pretest && preForm && preView) {
+          var pre = state.submissions.pretest;
+          preForm.style.display = "none";
+          preView.style.display = "block";
+          preView.innerHTML =
+            '<div class="status-box success">' +
+              '<h4>Pre-test Saved to Firebase</h4>' +
+              '<p>Your pre-test response has already been recorded for this anonymous browser session (to prevent accidental duplicates).</p>' +
+              '<p><strong>Auto-scored Knowledge Check:</strong> ' + escapeHtml(pre.mcqScore) + ' / ' + escapeHtml(pre.mcqTotal) + ' correct. Your open-ended prompt response is saved for Group 4 review.</p>' +
+              '<p style="font-size:0.85rem;">Next step: explore Modules A, B, and C in <strong>Learn</strong>, then return in this same browser to complete the <strong>Post-test</strong>.</p>' +
+            '</div>';
+        } else if (preForm && preView) {
+          preForm.style.display = "block";
+          preView.style.display = "none";
+        }
+
+        // Post-test lock
+        var postForm = document.getElementById("posttestForm");
+        var postView = document.getElementById("posttestSubmittedView");
+        if (state.submissions.posttest && postForm && postView) {
+          var post = state.submissions.posttest;
+          var pairedNote = "";
+          if (state.submissions.pretest) {
+            var diff = post.mcqScore - state.submissions.pretest.mcqScore;
+            var sign = diff > 0 ? "+" : "";
+            pairedNote = '<p><strong>Paired MCQ Progress:</strong> Pre-test ' + escapeHtml(state.submissions.pretest.mcqScore) + '/' + escapeHtml(state.submissions.pretest.mcqTotal) +
+              ' → Post-test ' + escapeHtml(post.mcqScore) + '/' + escapeHtml(post.mcqTotal) + ' (' + sign + diff + ').</p>';
+          }
+          postForm.style.display = "none";
+          postView.style.display = "block";
+          postView.innerHTML =
+            '<div class="status-box success">' +
+              '<h4>Post-test Saved to Firebase</h4>' +
+              '<p>Thank you! Your post-test response has been recorded for this anonymous browser session.</p>' +
+              '<p><strong>Auto-scored Knowledge Check:</strong> ' + escapeHtml(post.mcqScore) + ' / ' + escapeHtml(post.mcqTotal) + ' correct.</p>' +
+              pairedNote +
+            '</div>';
+        } else if (postForm && postView) {
+          postForm.style.display = "block";
+          postView.style.display = "none";
+        }
+
+        // Feedback lock
+        var fbForm = document.getElementById("feedbackForm");
+        var fbView = document.getElementById("feedbackSubmittedView");
+        if (state.submissions.feedback && fbForm && fbView) {
+          fbForm.style.display = "none";
+          fbView.style.display = "block";
+          fbView.innerHTML =
+            '<div class="status-box success">' +
+              '<h4>Feedback Saved to Firebase</h4>' +
+              '<p>Thank you for helping Chen, Timmy, and Sarah improve AI Learning for Everyone! Your anonymous feedback has been recorded for this browser session.</p>' +
+            '</div>';
+        } else if (fbForm && fbView) {
+          fbForm.style.display = "block";
+          fbView.style.display = "none";
+        }
+      }
+
+      /* =======================================================
+         7B. NATIVE SURVEY RENDERING & SUBMISSION HANDLERS
+         ======================================================= */
+      function renderMcqList(containerId, items) {
+        var wrap = document.getElementById(containerId);
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        items.forEach(function (item) {
+          var card = document.createElement("div");
+          card.className = "mcq-card";
+          var label = document.createElement("span");
+          label.className = "field-label";
+          label.innerHTML = escapeHtml(item.question) + ' <span class="req-star">*</span>';
+          card.appendChild(label);
+
+          var stack = document.createElement("div");
+          stack.className = "choice-stack";
+          item.options.forEach(function (opt, idx) {
+            var optLbl = document.createElement("label");
+            optLbl.className = "choice-label";
+            var radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = item.id;
+            radio.value = String(idx);
+            if (idx === 0) radio.required = true;
+            optLbl.appendChild(radio);
+            optLbl.appendChild(document.createTextNode(" " + opt));
+            stack.appendChild(optLbl);
+          });
+          card.appendChild(stack);
+          wrap.appendChild(card);
+        });
+      }
+
+      function getCheckedValue(form, name) {
+        var el = form.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : "";
+      }
+
+      function showFormError(boxId, message, retryFn) {
+        var box = document.getElementById(boxId);
+        if (!box) return;
+        box.style.display = "block";
+        box.innerHTML =
+          '<div class="status-box error">' +
+            '<h4>Submission Could Not Be Saved</h4>' +
+            '<p>' + escapeHtml(message) + '</p>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="' + boxId + 'RetryBtn">Retry Submission</button>' +
+          '</div>';
+        var retryBtn = document.getElementById(boxId + "RetryBtn");
+        if (retryBtn && typeof retryFn === "function") {
+          retryBtn.addEventListener("click", retryFn);
+        }
+      }
+
+      function clearStatusBox(boxId) {
+        var box = document.getElementById(boxId);
+        if (box) {
+          box.style.display = "none";
+          box.innerHTML = "";
+        }
+      }
+
+      function ensureAnonymousUser() {
+        return new Promise(function (resolve, reject) {
+          if (!state.firebaseReady || !fbAuth || !fbDb) {
+            reject(new Error(state.firebaseError || "Firebase is not configured. Please add your Firebase web config in FIREBASE_CONFIG."));
+            return;
+          }
+          if (state.user && state.user.isAnonymous) {
+            resolve(state.user);
+            return;
+          }
+          if (state.user && !state.user.isAnonymous) {
+            reject(new Error("You are currently signed in as a Group 4 Admin. Please sign out of the Admin Dashboard to submit as an anonymous student."));
+            return;
+          }
+          fbAuth.signInAnonymously().then(function (cred) {
+            state.user = cred.user;
+            resolve(cred.user);
+          }).catch(reject);
+        });
+      }
+
+      function handlePretestSubmit(e) {
+        if (e) e.preventDefault();
+        var form = document.getElementById("pretestForm");
+        var btn = document.getElementById("pretestSubmitBtn");
+        clearStatusBox("pretestStatusBox");
+
+        var academicField = document.getElementById("preMajor").value;
+        var experienceLevel = document.getElementById("preExp").value;
+        var confTools = parseInt(getCheckedValue(form, "preConfTools"), 10);
+        var confPrompt = parseInt(getCheckedValue(form, "preConfPrompt"), 10);
+        var verifyFreq = parseInt(getCheckedValue(form, "preVerifyFreq"), 10);
+        var openPrompt = document.getElementById("preOpenPrompt").value.trim();
+
+        var toolsUsed = [];
+        var toolBoxes = form.querySelectorAll('input[name="preTools"]:checked');
+        for (var i = 0; i < toolBoxes.length; i++) toolsUsed.push(toolBoxes[i].value);
+
+        var mcqAnswers = {};
+        var mcqScore = 0;
+        for (var q = 0; q < PRETEST_MCQS.length; q++) {
+          var item = PRETEST_MCQS[q];
+          var val = getCheckedValue(form, item.id);
+          if (val === "") {
+            showFormError("pretestStatusBox", "Please answer all 4 multiple-choice questions before submitting.", function () { handlePretestSubmit(); });
+            return;
+          }
+          var idx = parseInt(val, 10);
+          mcqAnswers[item.id] = idx;
+          if (idx === item.correctIndex) mcqScore += 1;
+        }
+
+        if (!academicField || !experienceLevel || isNaN(confTools) || isNaN(confPrompt) || isNaN(verifyFreq)) {
+          showFormError("pretestStatusBox", "Please complete all required background and confidence fields.", function () { handlePretestSubmit(); });
+          return;
+        }
+        if (openPrompt.length < 15) {
+          showFormError("pretestStatusBox", "Please write at least a short sentence (15+ characters) for the Part 3 prompt-writing task.", function () { handlePretestSubmit(); });
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Saving to Firebase...";
+
+        ensureAnonymousUser().then(function (user) {
+          var payload = {
+            uid: user.uid,
+            academicField: academicField,
+            experienceLevel: experienceLevel,
+            toolsUsed: toolsUsed,
+            confidenceTools: confTools,
+            confidencePrompt: confPrompt,
+            verifyFrequency: verifyFreq,
+            mcqAnswers: mcqAnswers,
+            mcqScore: mcqScore,
+            mcqTotal: PRETEST_MCQS.length,
+            openPromptResponse: openPrompt,
+            manualGrade: null,
+            manualNote: "",
+            submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          return fbDb.collection("pretests").doc(user.uid).set(payload).then(function () {
+            state.submissions.pretest = payload;
+            renderSubmittedLocks();
+            updateJourneyStepper();
+            showToast("Pre-test saved successfully!");
+          });
+        }).catch(function (err) {
+          var msg = err && err.code === "permission-denied"
+            ? "Permission denied (this anonymous account may have already submitted a pre-test, or Firestore rules need deployment)."
+            : (err && err.message ? err.message : "Network or database error while saving.");
+          showFormError("pretestStatusBox", msg, function () { handlePretestSubmit(); });
+        }).finally(function () {
+          btn.disabled = false;
+          btn.textContent = "Submit Pre-test";
+        });
+      }
+
+      function handlePosttestSubmit(e) {
+        if (e) e.preventDefault();
+        var form = document.getElementById("posttestForm");
+        var btn = document.getElementById("posttestSubmitBtn");
+        clearStatusBox("posttestStatusBox");
+
+        var confTools = parseInt(getCheckedValue(form, "postConfTools"), 10);
+        var confPrompt = parseInt(getCheckedValue(form, "postConfPrompt"), 10);
+        var verifyFreq = parseInt(getCheckedValue(form, "postVerifyFreq"), 10);
+        var openPrompt = document.getElementById("postOpenPrompt").value.trim();
+        var nextTool = document.getElementById("postNextTool").value.trim();
+
+        var mcqAnswers = {};
+        var mcqScore = 0;
+        for (var q = 0; q < POSTTEST_MCQS.length; q++) {
+          var item = POSTTEST_MCQS[q];
+          var val = getCheckedValue(form, item.id);
+          if (val === "") {
+            showFormError("posttestStatusBox", "Please answer all 4 multiple-choice questions before submitting.", function () { handlePosttestSubmit(); });
+            return;
+          }
+          var idx = parseInt(val, 10);
+          mcqAnswers[item.id] = idx;
+          if (idx === item.correctIndex) mcqScore += 1;
+        }
+
+        if (isNaN(confTools) || isNaN(confPrompt) || isNaN(verifyFreq)) {
+          showFormError("posttestStatusBox", "Please complete all three confidence and habit scales.", function () { handlePosttestSubmit(); });
+          return;
+        }
+        if (openPrompt.length < 15) {
+          showFormError("posttestStatusBox", "Please write at least a short sentence (15+ characters) for the Part 3 prompt-writing task.", function () { handlePosttestSubmit(); });
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Saving to Firebase...";
+
+        ensureAnonymousUser().then(function (user) {
+          var payload = {
+            uid: user.uid,
+            confidenceTools: confTools,
+            confidencePrompt: confPrompt,
+            verifyFrequency: verifyFreq,
+            mcqAnswers: mcqAnswers,
+            mcqScore: mcqScore,
+            mcqTotal: POSTTEST_MCQS.length,
+            openPromptResponse: openPrompt,
+            nextToolPlan: nextTool,
+            manualGrade: null,
+            manualNote: "",
+            submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          return fbDb.collection("posttests").doc(user.uid).set(payload).then(function () {
+            state.submissions.posttest = payload;
+            renderSubmittedLocks();
+            updateJourneyStepper();
+            showToast("Post-test saved successfully!");
+          });
+        }).catch(function (err) {
+          var msg = err && err.code === "permission-denied"
+            ? "Permission denied (this anonymous account may have already submitted a post-test, or Firestore rules need deployment)."
+            : (err && err.message ? err.message : "Network or database error while saving.");
+          showFormError("posttestStatusBox", msg, function () { handlePosttestSubmit(); });
+        }).finally(function () {
+          btn.disabled = false;
+          btn.textContent = "Submit Post-test";
+        });
+      }
+
+      function handleFeedbackSubmit(e) {
+        if (e) e.preventDefault();
+        var form = document.getElementById("feedbackForm");
+        var btn = document.getElementById("feedbackSubmitBtn");
+        clearStatusBox("feedbackStatusBox");
+
+        var usefulness = parseInt(getCheckedValue(form, "fbUseful"), 10);
+        var mostHelpful = getCheckedValue(form, "fbMostHelpful");
+        var unclear = document.getElementById("fbUnclear").value.trim();
+        var recommendedTools = document.getElementById("fbRecommend").value.trim();
+        var improvements = document.getElementById("fbImprove").value.trim();
+
+        if (isNaN(usefulness) || !mostHelpful) {
+          showFormError("feedbackStatusBox", "Please rate overall usefulness (1–5) and select which learning resource helped most.", function () { handleFeedbackSubmit(); });
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Saving to Firebase...";
+
+        ensureAnonymousUser().then(function (user) {
+          var payload = {
+            uid: user.uid,
+            usefulnessRating: usefulness,
+            mostHelpfulModule: mostHelpful,
+            unclearFeedback: unclear,
+            recommendedTools: recommendedTools,
+            improvementSuggestions: improvements,
+            submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          return fbDb.collection("feedback").doc(user.uid).set(payload).then(function () {
+            state.submissions.feedback = payload;
+            renderSubmittedLocks();
+            updateJourneyStepper();
+            showToast("Feedback saved successfully!");
+          });
+        }).catch(function (err) {
+          var msg = err && err.code === "permission-denied"
+            ? "Permission denied (feedback may already have been submitted from this anonymous browser session, or Firestore rules need deployment)."
+            : (err && err.message ? err.message : "Network or database error while saving.");
+          showFormError("feedbackStatusBox", msg, function () { handleFeedbackSubmit(); });
+        }).finally(function () {
+          btn.disabled = false;
+          btn.textContent = "Submit Anonymous Feedback";
+        });
+      }
+
+      /* =======================================================
+         7C. PRIVATE GROUP 4 ADMIN DASHBOARD LOGIC
+         ======================================================= */
+      function verifyAdminRole(user) {
+        if (!fbDb || !user || user.isAnonymous) {
+          state.isAdmin = false;
+          updateAdminViewState();
+          return;
+        }
+        fbDb.collection("admins").doc(user.uid).get().then(function (snap) {
+          state.isAdmin = snap.exists;
+          updateAdminViewState();
+          if (state.isAdmin) {
+            loadAdminDashboardData();
+          } else {
+            showFormError("adminLoginStatus", "Access denied: this Firebase account is not listed in the Firestore 'admins' collection.", null);
+          }
+        }).catch(function (err) {
+          state.isAdmin = false;
+          updateAdminViewState();
+          showFormError("adminLoginStatus", "Could not verify administrator authorization: " + (err.message || "Permission denied"), null);
+        });
+      }
+
+      function updateAdminViewState() {
+        var loginCard = document.getElementById("adminLoginCard");
+        var dashPanel = document.getElementById("adminDashboardPanel");
+        var emailSpan = document.getElementById("adminUserEmail");
+        if (!loginCard || !dashPanel) return;
+
+        if (state.isAdmin && state.user) {
+          loginCard.style.display = "none";
+          dashPanel.style.display = "block";
+          if (emailSpan) emailSpan.textContent = state.user.email || state.user.uid;
+        } else {
+          loginCard.style.display = "block";
+          dashPanel.style.display = "none";
+        }
+      }
+
+      function loadAdminDashboardData() {
+        if (!fbDb || !state.isAdmin) return;
+        Promise.all([
+          fbDb.collection("pretests").get(),
+          fbDb.collection("posttests").get(),
+          fbDb.collection("feedback").get()
+        ]).then(function (results) {
+          var preMap = {};
+          results[0].forEach(function (doc) { preMap[doc.id] = doc.data(); });
+          var postMap = {};
+          results[1].forEach(function (doc) { postMap[doc.id] = doc.data(); });
+          var fbList = [];
+          results[2].forEach(function (doc) {
+            var d = doc.data();
+            d._id = doc.id;
+            fbList.push(d);
+          });
+
+          state.adminData.pretests = preMap;
+          state.adminData.posttests = postMap;
+          state.adminData.feedback = fbList;
+          renderAdminDashboard();
+        }).catch(function (err) {
+          showToast("Error loading admin data: " + (err.message || "Permission denied"));
+        });
+      }
+
+      function formatDelta(val) {
+        if (val === null || val === undefined || isNaN(val)) return "—";
+        var rounded = Math.round(val * 100) / 100;
+        if (rounded > 0) return '<span class="delta-pos">+' + rounded + '</span>';
+        if (rounded < 0) return '<span class="delta-neg">' + rounded + '</span>';
+        return "0";
+      }
+
+      function renderAdminDashboard() {
+        var preMap = state.adminData.pretests;
+        var postMap = state.adminData.posttests;
+        var fbList = state.adminData.feedback;
+
+        var uidSet = {};
+        Object.keys(preMap).forEach(function (k) { uidSet[k] = true; });
+        Object.keys(postMap).forEach(function (k) { uidSet[k] = true; });
+        var allUids = Object.keys(uidSet);
+
+        var pairedUids = allUids.filter(function (uid) { return preMap[uid] && postMap[uid]; });
+        var mcqDeltaSum = 0;
+        pairedUids.forEach(function (uid) {
+          mcqDeltaSum += (postMap[uid].mcqScore - preMap[uid].mcqScore);
+        });
+        var avgMcqDelta = pairedUids.length ? (mcqDeltaSum / pairedUids.length) : null;
+
+        var fbSum = 0;
+        fbList.forEach(function (f) { fbSum += Number(f.usefulnessRating || 0); });
+        var avgFb = fbList.length ? (fbSum / fbList.length).toFixed(2) : "—";
+
+        var kpiGrid = document.getElementById("adminKpiGrid");
+        if (kpiGrid) {
+          kpiGrid.innerHTML =
+            '<div class="kpi-card"><div class="kpi-label">Pre-tests</div><div class="kpi-value">' + Object.keys(preMap).length + '</div><div class="kpi-sub">Unique anonymous IDs</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Post-tests</div><div class="kpi-value">' + Object.keys(postMap).length + '</div><div class="kpi-sub">Unique anonymous IDs</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Paired Users</div><div class="kpi-value">' + pairedUids.length + '</div><div class="kpi-sub">Completed both tests</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Avg MCQ Change</div><div class="kpi-value">' + (avgMcqDelta === null ? "—" : (avgMcqDelta > 0 ? "+" : "") + avgMcqDelta.toFixed(2)) + '</div><div class="kpi-sub">Post minus Pre (out of 4)</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Feedback Rating</div><div class="kpi-value">' + avgFb + '</div><div class="kpi-sub">' + fbList.length + ' feedback entries</div></div>';
+        }
+
+        // Sort paired rows first
+        allUids.sort(function (a, b) {
+          var aPaired = (preMap[a] && postMap[a]) ? 1 : 0;
+          var bPaired = (preMap[b] && postMap[b]) ? 1 : 0;
+          return bPaired - aPaired;
+        });
+
+        var tbody = document.getElementById("adminPairedTbody");
+        if (tbody) {
+          tbody.innerHTML = "";
+          if (allUids.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:24px;">No test submissions recorded yet.</td></tr>';
+          } else {
+            allUids.forEach(function (uid) {
+              var pre = preMap[uid];
+              var post = postMap[uid];
+              var mcqDiff = (pre && post) ? (post.mcqScore - pre.mcqScore) : null;
+              var preOpen = pre && typeof pre.manualGrade === "number" ? pre.manualGrade : null;
+              var postOpen = post && typeof post.manualGrade === "number" ? post.manualGrade : null;
+              var totalDiff = (pre && post && preOpen !== null && postOpen !== null)
+                ? ((post.mcqScore + postOpen) - (pre.mcqScore + preOpen))
+                : null;
+
+              var tr = document.createElement("tr");
+              tr.innerHTML =
+                '<td><code>' + escapeHtml(uid.slice(0, 8)) + '</code></td>' +
+                '<td>' + escapeHtml(pre ? pre.academicField : "—") + '</td>' +
+                '<td>' + (pre ? escapeHtml(pre.mcqScore + " / " + pre.mcqTotal) : "—") + '</td>' +
+                '<td>' + (post ? escapeHtml(post.mcqScore + " / " + post.mcqTotal) : "—") + '</td>' +
+                '<td>' + formatDelta(mcqDiff) + '</td>' +
+                '<td>' + (pre ? (preOpen !== null ? escapeHtml(preOpen) : '<span class="badge badge-amber">Pending</span>') : "—") + '</td>' +
+                '<td>' + (post ? (postOpen !== null ? escapeHtml(postOpen) : '<span class="badge badge-amber">Pending</span>') : "—") + '</td>' +
+                '<td>' + formatDelta(totalDiff) + '</td>' +
+                '<td><button type="button" class="btn btn-secondary btn-sm" data-grade-uid="' + escapeHtml(uid) + '">Grade</button></td>';
+              tbody.appendChild(tr);
+            });
+
+            var gradeBtns = tbody.querySelectorAll("[data-grade-uid]");
+            for (var g = 0; g < gradeBtns.length; g++) {
+              gradeBtns[g].addEventListener("click", function () {
+                openGradingDrawer(this.getAttribute("data-grade-uid"));
+              });
+            }
+          }
+        }
+
+        // Render Feedback table
+        var fbTbody = document.getElementById("adminFeedbackTbody");
+        if (fbTbody) {
+          fbTbody.innerHTML = "";
+          if (fbList.length === 0) {
+            fbTbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">No feedback submissions recorded yet.</td></tr>';
+          } else {
+            fbList.forEach(function (fb) {
+              var tr = document.createElement("tr");
+              tr.innerHTML =
+                '<td><code>' + escapeHtml((fb._id || "").slice(0, 8)) + '</code></td>' +
+                '<td><strong>' + escapeHtml(fb.usefulnessRating) + ' / 5</strong></td>' +
+                '<td>' + escapeHtml(fb.mostHelpfulModule) + '</td>' +
+                '<td>' + escapeHtml(fb.unclearFeedback || "—") + '</td>' +
+                '<td>' + escapeHtml(fb.recommendedTools || "—") + '</td>' +
+                '<td>' + escapeHtml(fb.improvementSuggestions || "—") + '</td>';
+              fbTbody.appendChild(tr);
+            });
+          }
+        }
+      }
+
+      function openGradingDrawer(uid) {
+        state.gradingUid = uid;
+        var pre = state.adminData.pretests[uid];
+        var post = state.adminData.posttests[uid];
+        var drawer = document.getElementById("gradingDrawer");
+        document.getElementById("gradingDrawerTitle").textContent = "Manual Prompt Grading — Anon ID " + uid.slice(0, 8);
+        document.getElementById("gradePrePromptText").textContent = pre ? pre.openPromptResponse : "No pre-test submitted by this user.";
+        document.getElementById("gradePostPromptText").textContent = post ? post.openPromptResponse : "No post-test submitted by this user.";
+
+        var preScoreInput = document.getElementById("gradePreScore");
+        var preNoteInput = document.getElementById("gradePreNote");
+        var postScoreInput = document.getElementById("gradePostScore");
+        var postNoteInput = document.getElementById("gradePostNote");
+
+        preScoreInput.disabled = !pre;
+        preNoteInput.disabled = !pre;
+        preScoreInput.value = (pre && typeof pre.manualGrade === "number") ? String(pre.manualGrade) : "";
+        preNoteInput.value = pre && pre.manualNote ? pre.manualNote : "";
+
+        postScoreInput.disabled = !post;
+        postNoteInput.disabled = !post;
+        postScoreInput.value = (post && typeof post.manualGrade === "number") ? String(post.manualGrade) : "";
+        postNoteInput.value = post && post.manualNote ? post.manualNote : "";
+
+        document.getElementById("gradingSaveStatus").textContent = "";
+        drawer.style.display = "block";
+        drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function saveManualGrades() {
+        var uid = state.gradingUid;
+        if (!uid || !fbDb || !state.isAdmin) return;
+        var pre = state.adminData.pretests[uid];
+        var post = state.adminData.posttests[uid];
+        var statusEl = document.getElementById("gradingSaveStatus");
+        var tasks = [];
+
+        if (pre) {
+          var preVal = document.getElementById("gradePreScore").value.trim();
+          var preNum = preVal === "" ? null : parseFloat(preVal);
+          if (preNum !== null && (isNaN(preNum) || preNum < 0 || preNum > 5)) {
+            statusEl.textContent = "Pre-test score must be between 0 and 5.";
+            return;
+          }
+          var preNote = document.getElementById("gradePreNote").value.trim();
+          tasks.push(fbDb.collection("pretests").doc(uid).update({
+            manualGrade: preNum,
+            manualNote: preNote,
+            gradedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }));
+        }
+
+        if (post) {
+          var postVal = document.getElementById("gradePostScore").value.trim();
+          var postNum = postVal === "" ? null : parseFloat(postVal);
+          if (postNum !== null && (isNaN(postNum) || postNum < 0 || postNum > 5)) {
+            statusEl.textContent = "Post-test score must be between 0 and 5.";
+            return;
+          }
+          var postNote = document.getElementById("gradePostNote").value.trim();
+          tasks.push(fbDb.collection("posttests").doc(uid).update({
+            manualGrade: postNum,
+            manualNote: postNote,
+            gradedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }));
+        }
+
+        statusEl.textContent = "Saving grades...";
+        Promise.all(tasks).then(function () {
+          statusEl.textContent = "Grades saved to Firestore!";
+          showToast("Manual grades saved.");
+          loadAdminDashboardData();
+        }).catch(function (err) {
+          statusEl.textContent = "Failed to save: " + (err.message || "Permission denied");
+        });
+      }
+
+      function exportAdminCsv() {
+        var preMap = state.adminData.pretests;
+        var postMap = state.adminData.posttests;
+        var uids = Object.keys(Object.assign({}, preMap, postMap));
+        var rows = [["anon_id", "academic_field", "pre_mcq", "post_mcq", "mcq_delta", "pre_open_grade", "post_open_grade", "pre_conf_tools", "post_conf_tools", "pre_conf_prompt", "post_conf_prompt"]];
+        uids.forEach(function (uid) {
+          var pre = preMap[uid] || {};
+          var post = postMap[uid] || {};
+          var mcqDelta = (typeof pre.mcqScore === "number" && typeof post.mcqScore === "number") ? (post.mcqScore - pre.mcqScore) : "";
+          rows.push([
+            uid.slice(0, 8),
+            pre.academicField || "",
+            typeof pre.mcqScore === "number" ? pre.mcqScore : "",
+            typeof post.mcqScore === "number" ? post.mcqScore : "",
+            mcqDelta,
+            typeof pre.manualGrade === "number" ? pre.manualGrade : "",
+            typeof post.manualGrade === "number" ? post.manualGrade : "",
+            pre.confidenceTools || "",
+            post.confidenceTools || "",
+            pre.confidencePrompt || "",
+            post.confidencePrompt || ""
+          ]);
+        });
+        var csv = rows.map(function (r) {
+          return r.map(function (cell) {
+            return '"' + String(cell).replace(/"/g, '""') + '"';
+          }).join(",");
+        }).join("\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "group4_paired_results.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("CSV exported.");
+      }
+
+      /* =======================================================
+         8. NAVIGATION & JOURNEY PROGRESS
+         ======================================================= */
+      function navigateTo(sectionName) {
+        var valid = ["home", "pretest", "learn", "posttest", "feedback", "admin"];
+        if (valid.indexOf(sectionName) === -1) return;
+
+        state.currentSection = sectionName;
+        state.visitedSections[sectionName] = true;
+
+        var sections = document.querySelectorAll(".page-section");
+        for (var i = 0; i < sections.length; i++) {
+          sections[i].classList.toggle("active", sections[i].id === "section-" + sectionName);
+        }
+
+        var navBtns = document.querySelectorAll(".nav-btn[data-nav]");
+        for (var j = 0; j < navBtns.length; j++) {
+          var isCurrent = navBtns[j].getAttribute("data-nav") === sectionName;
+          navBtns[j].classList.toggle("active", isCurrent);
+          if (isCurrent) {
+            navBtns[j].setAttribute("aria-current", "page");
+          } else {
+            navBtns[j].removeAttribute("aria-current");
+          }
+        }
+
+        updateJourneyStepper();
+        closeMobileMenu();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateJourneyStepper() {
+        var pills = document.querySelectorAll("#journeyStepper .journey-pill");
+        for (var i = 0; i < pills.length; i++) {
+          var step = pills[i].getAttribute("data-step");
+          var isCurrent = state.currentSection === step;
+          var isCompleted = false;
+          if (step === "pretest") isCompleted = !!state.submissions.pretest;
+          else if (step === "posttest") isCompleted = !!state.submissions.posttest;
+          else if (step === "feedback") isCompleted = !!state.submissions.feedback;
+          else if (step === "learn") isCompleted = !!state.visitedSections.learn && !isCurrent;
+
+          pills[i].classList.toggle("current", isCurrent);
+          pills[i].classList.toggle("visited", isCompleted && !isCurrent);
+        }
+      }
+
+      function closeMobileMenu() {
+        var mobileNav = document.getElementById("mobileNav");
+        var toggle = document.getElementById("menuToggle");
+        if (mobileNav && toggle) {
+          mobileNav.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      }
+
+      /* =======================================================
+         9. MODULE A — FREE AI TOOLS RENDERING
+         ======================================================= */
+      function renderTools() {
+        var grid = document.getElementById("toolsGrid");
+        if (!grid) return;
+
+        var q = state.toolSearch.trim().toLowerCase();
+        var filtered = AI_TOOLS.filter(function (tool) {
+          var matchesCat = state.toolFilter === "all" || tool.categories.indexOf(state.toolFilter) !== -1;
+          var matchesQuery = !q ||
+            tool.name.toLowerCase().indexOf(q) !== -1 ||
+            tool.purpose.toLowerCase().indexOf(q) !== -1 ||
+            tool.useCase.toLowerCase().indexOf(q) !== -1 ||
+            tool.advantages.toLowerCase().indexOf(q) !== -1;
+          return matchesCat && matchesQuery;
+        });
+
+        grid.innerHTML = "";
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="empty-state">No tools matched your search. Try clearing the search box or choosing <strong>All Tools</strong>.</div>';
+          return;
+        }
+
+        filtered.forEach(function (tool) {
+          var card = document.createElement("article");
+          card.className = "card tool-card";
+          var badgeClass = tool.tierTag === "Lesser-Known Gem" ? "badge-teal" : "badge-blue";
+
+          card.innerHTML =
+            '<div class="tool-card-top">' +
+              '<div>' +
+                '<h3>' + tool.name + '</h3>' +
+                '<p class="tool-purpose">' + tool.purpose + '</p>' +
+              '</div>' +
+              '<span class="badge ' + badgeClass + '">' + tool.tierTag + '</span>' +
+            '</div>' +
+            '<div class="tool-details">' +
+              '<div class="tool-detail-row"><strong>Example use case:</strong> ' + tool.useCase + '</div>' +
+              '<div class="tool-detail-row"><strong>Advantages:</strong> ' + tool.advantages + '</div>' +
+              '<div class="tool-limit-box"><strong>Free-plan limitations:</strong> ' + tool.limitations + '</div>' +
+            '</div>' +
+            '<div class="tool-card-footer">' +
+              '<span style="font-size:0.8rem; color:var(--text-muted);">Official website</span>' +
+              '<a class="btn btn-secondary btn-sm" href="' + tool.url + '" target="_blank" rel="noopener noreferrer">Visit ' + tool.name.split(" ")[0] + ' ↗</a>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      /* =======================================================
+         10. MODULE B — PROMPT COMPARISON & TEMPLATES
+         ======================================================= */
+      function renderScenarioButtons() {
+        var wrap = document.getElementById("scenarioButtons");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+
+        PROMPT_SCENARIOS.forEach(function (sc) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scenario-btn" + (sc.id === state.scenarioId ? " active" : "");
+          btn.textContent = sc.label;
+          btn.addEventListener("click", function () {
+            state.scenarioId = sc.id;
+            renderScenarioButtons();
+            renderPromptComparison();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderPromptComparison() {
+        var sc = PROMPT_SCENARIOS[0];
+        for (var i = 0; i < PROMPT_SCENARIOS.length; i++) {
+          if (PROMPT_SCENARIOS[i].id === state.scenarioId) {
+            sc = PROMPT_SCENARIOS[i];
+            break;
+          }
+        }
+
+        document.getElementById("scenarioTitle").textContent = sc.title;
+        document.getElementById("weakPromptText").textContent = sc.weak;
+        document.getElementById("weakPromptIssue").textContent = "Why it falls short: " + sc.weakIssue;
+        document.getElementById("improvedPromptText").textContent = sc.improved;
+        document.getElementById("whyItWorksBox").innerHTML =
+          "<strong>Why the improved prompt works:</strong> " + sc.why;
+
+        var grid = document.getElementById("compareGrid");
+        var weakBox = document.getElementById("weakPromptBox");
+        var impBox = document.getElementById("improvedPromptBox");
+
+        weakBox.style.display = state.compareView === "improved" ? "none" : "flex";
+        impBox.style.display = state.compareView === "weak" ? "none" : "flex";
+        grid.classList.toggle("single-col", state.compareView !== "both");
+      }
+
+      function renderTemplates() {
+        var grid = document.getElementById("templatesGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        PROMPT_TEMPLATES.forEach(function (tpl) {
+          var card = document.createElement("article");
+          card.className = "card template-card";
+          card.style.padding = "18px";
+
+          var header = document.createElement("div");
+          header.className = "template-header";
+
+          var h4 = document.createElement("h4");
+          h4.textContent = tpl.title;
+
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn btn-secondary btn-sm";
+          copyBtn.textContent = "Copy";
+          copyBtn.addEventListener("click", function () {
+            copyText(tpl.text, "Template copied to clipboard!");
+          });
+
+          header.appendChild(h4);
+          header.appendChild(copyBtn);
+
+          var body = document.createElement("p");
+          body.className = "template-code";
+          body.textContent = tpl.text;
+
+          card.appendChild(header);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      }
+
+      /* =======================================================
+         11. MODULE C — INFORMAL PRACTICE ACTIVITY
+         ======================================================= */
+      function renderPractice() {
+        var container = document.getElementById("practiceContainer");
+        if (!container) return;
+        container.innerHTML = "";
+
+        var correctCount = 0;
+
+        PRACTICE_QUESTIONS.forEach(function (item) {
+          var chosen = state.practiceAnswers[item.id];
+          var answered = typeof chosen === "number";
+          if (answered && chosen === item.correctIndex) {
+            correctCount += 1;
+          }
+
+          var box = document.createElement("div");
+          box.className = "quiz-item";
+
+          var qText = document.createElement("div");
+          qText.className = "quiz-q";
+          qText.textContent = item.question;
+          box.appendChild(qText);
+
+          var optsWrap = document.createElement("div");
+          optsWrap.className = "quiz-options";
+
+          item.options.forEach(function (optText, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-opt";
+            btn.textContent = optText;
+            if (answered) {
+              btn.disabled = true;
+              if (idx === chosen && idx === item.correctIndex) {
+                btn.classList.add("selected-correct");
+              } else if (idx === chosen && idx !== item.correctIndex) {
+                btn.classList.add("selected-wrong");
+              } else if (idx === item.correctIndex) {
+                btn.classList.add("reveal-correct");
+              }
+            }
+            btn.addEventListener("click", function () {
+              state.practiceAnswers[item.id] = idx;
+              renderPractice();
+            });
+            optsWrap.appendChild(btn);
+          });
+
+          box.appendChild(optsWrap);
+
+          var fb = document.createElement("div");
+          fb.className = "quiz-feedback";
+          if (answered) {
+            var isRight = chosen === item.correctIndex;
+            fb.classList.add("show", isRight ? "ok" : "no");
+            fb.innerHTML = "<strong>" + (isRight ? "Good call!" : "Not quite:") + "</strong> " + item.explanation;
+          }
+          box.appendChild(fb);
+          container.appendChild(box);
+        });
+
+        var scoreBadge = document.getElementById("practiceScoreBadge");
+        if (scoreBadge) {
+          scoreBadge.textContent = "Score: " + correctCount + " / " + PRACTICE_QUESTIONS.length;
+        }
+      }
+
+      /* =======================================================
+         12. MODULE TAB SWITCHER
+         ======================================================= */
+      function switchModule(moduleId) {
+        state.currentModule = moduleId;
+        var tabs = document.querySelectorAll(".module-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          var isAct = tabs[i].getAttribute("data-module") === moduleId;
+          tabs[i].classList.toggle("active", isAct);
+          tabs[i].setAttribute("aria-selected", isAct ? "true" : "false");
+        }
+        var panels = document.querySelectorAll(".module-panel");
+        for (var j = 0; j < panels.length; j++) {
+          panels[j].classList.toggle("active", panels[j].id === "panel-" + moduleId);
+        }
+      }
+
+      /* =======================================================
+         13. EVENT BINDINGS & INITIALIZATION
+         ======================================================= */
+      function init() {
+        // Section navigation buttons (header, mobile nav, hero CTAs, journey cards, footer nav)
+        var navTriggers = document.querySelectorAll("[data-nav]");
+        for (var i = 0; i < navTriggers.length; i++) {
+          navTriggers[i].addEventListener("click", function () {
+            navigateTo(this.getAttribute("data-nav"));
+          });
+        }
+
+        // Mobile menu toggle
+        var menuToggle = document.getElementById("menuToggle");
+        var mobileNav = document.getElementById("mobileNav");
+        if (menuToggle && mobileNav) {
+          menuToggle.addEventListener("click", function () {
+            var isOpen = mobileNav.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          });
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeMobileMenu();
+        });
+
+        // Module tabs
+        var modTabs = document.querySelectorAll(".module-tab");
+        for (var m = 0; m < modTabs.length; m++) {
+          modTabs[m].addEventListener("click", function () {
+            switchModule(this.getAttribute("data-module"));
+          });
+        }
+
+        // Tool filters
+        var filterPills = document.querySelectorAll("#toolFilterPills .filter-pill");
+        for (var f = 0; f < filterPills.length; f++) {
+          filterPills[f].addEventListener("click", function () {
+            state.toolFilter = this.getAttribute("data-filter");
+            for (var k = 0; k < filterPills.length; k++) {
+              filterPills[k].classList.toggle("active", filterPills[k] === this);
+            }
+            renderTools();
+          });
+        }
+
+        // Tool search input
+        var searchInput = document.getElementById("toolSearchInput");
+        if (searchInput) {
+          searchInput.addEventListener("input", function () {
+            state.toolSearch = this.value;
+            renderTools();
+          });
+        }
+
+        // Prompt comparison view mode toggle
+        var viewBtns = document.querySelectorAll("#compareViewToggle button");
+        for (var v = 0; v < viewBtns.length; v++) {
+          viewBtns[v].addEventListener("click", function () {
+            state.compareView = this.getAttribute("data-view");
+            for (var x = 0; x < viewBtns.length; x++) {
+              viewBtns[x].classList.toggle("active", viewBtns[x] === this);
+            }
+            renderPromptComparison();
+          });
+        }
+
+        // Copy improved prompt button
+        var copyImpBtn = document.getElementById("copyImprovedBtn");
+        if (copyImpBtn) {
+          copyImpBtn.addEventListener("click", function () {
+            var text = document.getElementById("improvedPromptText").textContent;
+            copyText(text, "Improved prompt copied!");
+          });
+        }
+
+        // Practice reset button
+        var resetBtn = document.getElementById("resetPracticeBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            state.practiceAnswers = {};
+            renderPractice();
+            showToast("Practice activity reset.");
+          });
+        }
+
+        // Back to top button
+        var backBtn = document.getElementById("backToTop");
+        if (backBtn) {
+          window.addEventListener("scroll", function () {
+            backBtn.classList.toggle("visible", window.scrollY > 240);
+          }, { passive: true });
+          backBtn.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+
+        // Light / Dark mode toggle
+        var themeToggle = document.getElementById("themeToggle");
+        var themeIcon = document.getElementById("themeToggleIcon");
+        var themeLabel = document.getElementById("themeToggleLabel");
+        var moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+        var sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+
+        function applyTheme(nextTheme) {
+          state.theme = nextTheme;
+          var isDark = nextTheme === "dark";
+          if (isDark) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+          if (themeToggle) {
+            themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+            themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+          }
+          if (themeIcon) themeIcon.innerHTML = isDark ? sunSvg : moonSvg;
+          if (themeLabel) themeLabel.textContent = isDark ? "Light Mode" : "Dark Mode";
+        }
+
+        if (themeToggle) {
+          themeToggle.addEventListener("click", function () {
+            var next = state.theme === "dark" ? "light" : "dark";
+            applyTheme(next);
+            showToast(next === "dark" ? "Switched to Dark Mode" : "Switched to Light Mode");
+          });
+        }
+        applyTheme("light");
+
+        // Native survey & admin event bindings
+        renderMcqList("preMcqContainer", PRETEST_MCQS);
+        renderMcqList("postMcqContainer", POSTTEST_MCQS);
+
+        var preFormEl = document.getElementById("pretestForm");
+        if (preFormEl) preFormEl.addEventListener("submit", handlePretestSubmit);
+
+        var postFormEl = document.getElementById("posttestForm");
+        if (postFormEl) postFormEl.addEventListener("submit", handlePosttestSubmit);
+
+        var fbFormEl = document.getElementById("feedbackForm");
+        if (fbFormEl) fbFormEl.addEventListener("submit", handleFeedbackSubmit);
+
+        var adminLoginForm = document.getElementById("adminLoginForm");
+        if (adminLoginForm) {
+          adminLoginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            clearStatusBox("adminLoginStatus");
+            if (!state.firebaseReady || !fbAuth) {
+              showFormError("adminLoginStatus", state.firebaseError || "Configure FIREBASE_CONFIG before signing in.", null);
+              return;
+            }
+            var email = document.getElementById("adminEmail").value.trim();
+            var password = document.getElementById("adminPassword").value;
+            if (!email || !password) {
+              showFormError("adminLoginStatus", "Please enter both admin email and password.", null);
+              return;
+            }
+            var loginBtn = document.getElementById("adminLoginBtn");
+            loginBtn.disabled = true;
+            loginBtn.textContent = "Signing in...";
+            fbAuth.signInWithEmailAndPassword(email, password).catch(function (err) {
+              showFormError("adminLoginStatus", err.message || "Sign-in failed.", null);
+            }).finally(function () {
+              loginBtn.disabled = false;
+              loginBtn.textContent = "Sign In to Dashboard";
+            });
+          });
+        }
+
+        var adminRefreshBtn = document.getElementById("adminRefreshBtn");
+        if (adminRefreshBtn) adminRefreshBtn.addEventListener("click", loadAdminDashboardData);
+
+        var adminExportBtn = document.getElementById("adminExportCsvBtn");
+        if (adminExportBtn) adminExportBtn.addEventListener("click", exportAdminCsv);
+
+        var adminSignOutBtn = document.getElementById("adminSignOutBtn");
+        if (adminSignOutBtn) {
+          adminSignOutBtn.addEventListener("click", function () {
+            if (!fbAuth) return;
+            state.isAdmin = false;
+            document.getElementById("gradingDrawer").style.display = "none";
+            fbAuth.signOut().then(function () {
+              showToast("Signed out of Admin Dashboard.");
+            });
+          });
+        }
+
+        var closeGradingBtn = document.getElementById("closeGradingBtn");
+        if (closeGradingBtn) {
+          closeGradingBtn.addEventListener("click", function () {
+            document.getElementById("gradingDrawer").style.display = "none";
+          });
+        }
+
+        var saveManualGradeBtn = document.getElementById("saveManualGradeBtn");
+        if (saveManualGradeBtn) saveManualGradeBtn.addEventListener("click", saveManualGrades);
+
+        // Initial renders + Firebase connection
+        initFirebase();
+        renderTools();
+        renderScenarioButtons();
+        renderPromptComparison();
+        renderTemplates();
+        renderPractice();
+        updateJourneyStepper();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
